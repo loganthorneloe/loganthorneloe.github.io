@@ -35,7 +35,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* Fade the image itself rather than covering it with paper, so the dot grid shows evenly above it. */
+  /* Fade the image itself rather than covering it with paper. */
   background: var(--hero-image) no-repeat var(--hero-position) / 100% auto;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / .06) 15%, rgb(0 0 0 / .45) 35%, #000 58%);
   mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / .06) 15%, rgb(0 0 0 / .45) 35%, #000 58%);
