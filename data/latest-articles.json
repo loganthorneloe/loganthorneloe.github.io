@@ -1,10 +1,16 @@
 [
   {
+    "title": "What to Do When Benchmarks Fail",
+    "link": "https://www.aiforswes.com/p/what-to-do-when-benchmarks-fail",
+    "date": "2026-11-25",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/d1a54787-def8-4fdb-95cd-b81a3d139288_1024x572.png",
+    "local_image": "/static/article-cover.jpg"
+  },
+  {
     "title": "Education Is AI’s Biggest Opportunity",
     "link": "https://www.aiforswes.com/p/education-is-ais-biggest-opportunity",
     "date": "2026-10-31",
-    "image_url": "https://substackcdn.com/image/fetch/$s_!vLRV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Febf604ba-9ef7-48b2-9ab7-cb167df1008f_1672x941.png",
-    "local_image": "/static/article-cover.jpg"
+    "image_url": "https://substackcdn.com/image/fetch/$s_!vLRV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Febf604ba-9ef7-48b2-9ab7-cb167df1008f_1672x941.png"
   },
   {
     "title": "My Skill for More Productive Deep Research",
@@ -23,11 +29,5 @@
     "link": "https://www.aiforswes.com/p/ai-skills-and-job-market-q3-2026",
     "date": "2026-09-12",
     "image_url": "https://substackcdn.com/image/fetch/$s_!rshF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8b61d7ee-92f9-4996-bb05-2d34ac09c132_1672x941.png"
-  },
-  {
-    "title": "The Future of Agent Impact on Media and Research | AI for Software Engineers 85",
-    "link": "https://www.aiforswes.com/p/the-future-of-agent-impact-on-media",
-    "date": "2026-08-26",
-    "image_url": "https://substackcdn.com/image/fetch/$s_!IGey!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7d823843-102b-4189-a160-d2a832e14276_1584x396.png"
   }
 ]
