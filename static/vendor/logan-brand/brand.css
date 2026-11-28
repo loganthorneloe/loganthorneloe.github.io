@@ -61,8 +61,7 @@
 .lb-section > :is(h1, h2, h3) { margin-bottom: var(--lb-space-6); }
 .lb-stack > * + * { margin-top: var(--lb-space-5); }
 .lb-muted { color: var(--lb-muted); }
-.lb-period, .lb-arrow { color: var(--lb-red); }
-.lb-arrow { display: inline-block; margin-inline-start: .3em; font-weight: 400; text-decoration: none; }
+.lb-period { color: var(--lb-red); }
 .lb-root :where(.lb-link, .lb-action, .lb-nav-link) {
   color: var(--lb-ink); transition: color var(--lb-duration), background-color var(--lb-duration);
 }
