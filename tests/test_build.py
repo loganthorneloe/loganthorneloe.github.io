@@ -58,6 +58,8 @@ class SiteBuildTests(unittest.TestCase):
                 self.assertIn('href="/now/">Now</a>', page)
             self.assertIn('href="https://thorneloe.ai/jobs/"', home)
             self.assertIn('href="https://thorneloe.ai/stockboy/"', home)
+            self.assertIn('href="https://thorneloe.ai/amazon-packer/"', home)
+            self.assertLess(home.index('id="writing"'), home.index('id="projects"'))
             self.assertIn('<article class="card lb-tile" data-tool="ml">', home)
             self.assertIn('href="/#projects"', now)
             self.assertEqual(home.count('class="article-image"'), 1)

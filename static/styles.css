@@ -48,7 +48,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .hero-secondary { font-size: 17px; line-height: 1.7; color: var(--muted); margin: var(--lb-space-5) 0 26px; max-width: 50ch; }
 .hero-links { display: flex; flex-wrap: wrap; gap: var(--lb-space-6); align-items: center; }
 
-.projects-section { padding-top: var(--lb-space-8); }
+.projects-section { margin-top: 72px; padding: 36px 0 40px; }
 .section-heading { margin-bottom: 28px; }
 .card { --accent: var(--ink); gap: 0; padding: 28px 28px 24px; }
 /* Project identities use the shared palette, including its dark-theme variants. */
@@ -57,6 +57,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .card[data-tool=roadmap] { --accent: var(--red); }
 .card[data-tool=garmin-watch] { --accent: var(--lb-category-10); }
 .card[data-tool=devpass] { --accent: var(--lb-category-3); }
+.card[data-tool=amazon-packer] { --accent: color-mix(in srgb, var(--lb-category-2) 82%, var(--ink)); }
 .card[data-tool=ironwake] { --accent: color-mix(in srgb, var(--lb-category-2) 78%, var(--ink)); }
 .card[data-tool=ml] { --accent: var(--green); }
 .card[data-tool=research] { --accent: var(--lb-category-5); }
@@ -77,12 +78,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .grid > [data-tool=devpass] { grid-column: 7/13; grid-row: 1; }
 .grid > [data-tool=aijobs] { grid-column: 10/13; grid-row: 2; }
 .grid > [data-tool=roadmap] { grid-column: 7/10; grid-row: 2; }
-.grid > [data-tool=stockboy] { grid-column: 6/13; grid-row: 3; }
-.grid > [data-tool=research] { grid-column: 1/6; grid-row: 3; }
+.grid > [data-tool=research] { grid-column: 1/5; grid-row: 3; }
+.grid > [data-tool=stockboy] { grid-column: 5/9; grid-row: 3; }
+.grid > [data-tool=amazon-packer] { grid-column: 9/13; grid-row: 3; }
 .grid > [data-tool=newsletter] .cardCopy { margin-top: auto; padding-top: var(--lb-space-6); }
 .grid > [data-tool=newsletter] h3 { font-size: 26px; }
 .grid > [data-tool=newsletter] p { font-size: 14px; max-width: 34ch; }
-.grid > [data-tool=roadmap] h3, .grid > [data-tool=aijobs] h3, .grid > [data-tool=stockboy] h3, .grid > [data-tool=garmin-watch] h3, .grid > [data-tool=research] h3 { font-size: 18px; }
+.grid > [data-tool=roadmap] h3, .grid > [data-tool=aijobs] h3, .grid > [data-tool=stockboy] h3, .grid > [data-tool=amazon-packer] h3, .grid > [data-tool=garmin-watch] h3, .grid > [data-tool=research] h3 { font-size: 18px; }
 .wip-section { margin-top: var(--lb-space-8); }
 .wip-section > .section-heading { margin-bottom: var(--lb-space-5); }
 .wip-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -93,7 +95,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .wip-grid p { max-width: 62ch; }
 
 /* Article spans and original cover image are specific to the homepage. */
-.writing-section { margin-top: 72px; padding: 36px 0 40px; }
+.writing-section { padding-top: var(--lb-space-8); }
 .writing-section > h2 { margin-bottom: 28px; }
 .article-list { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(160px, auto) minmax(160px, auto) minmax(180px, auto); list-style: none; margin: 0; padding: 0; }
 .article-list li { min-width: 0; }
@@ -134,7 +136,7 @@ footer { margin-top: 72px; padding: 30px 0 40px; display: flex; align-items: cen
 @media (min-width: 651px) and (max-width: 950px) {
   .projects-section > .grid > .card { padding: 20px 17px; }
   .grid > [data-tool=newsletter] h3 { font-size: 25px; }
-  .grid > [data-tool=roadmap] h3, .grid > [data-tool=aijobs] h3, .grid > [data-tool=stockboy] h3, .grid > [data-tool=garmin-watch] h3, .grid > [data-tool=research] h3 { font-size: 18px; }
+  .grid > [data-tool=roadmap] h3, .grid > [data-tool=aijobs] h3, .grid > [data-tool=stockboy] h3, .grid > [data-tool=amazon-packer] h3, .grid > [data-tool=garmin-watch] h3, .grid > [data-tool=research] h3 { font-size: 18px; }
 }
 @media (max-width: 650px) {
   .wordmark { font-size: clamp(15px, 4.4vw, 20px); }
@@ -154,9 +156,10 @@ footer { margin-top: 72px; padding: 30px 0 40px; display: flex; align-items: cen
   .grid > [data-tool=newsletter] .cardCopy { margin-top: var(--lb-space-6); padding-top: 0; }
   .grid > [data-tool=newsletter] h3 { font-size: 25px; }
   .grid > [data-tool=newsletter] p { font-size: 13px; max-width: 48ch; }
+  .projects-section { margin-top: var(--lb-space-12); padding: 28px 0 32px; }
   .wip-section { margin-top: 28px; }
   .wip-grid .card { min-height: 0; }
-  .writing-section { margin-top: var(--lb-space-12); padding: 28px 0 32px; }
+  .writing-section { padding-top: var(--lb-space-8); }
   .article-copy { min-height: 170px; padding: 23px; gap: 14px; }
   .article-list li:first-child .article-copy { min-height: 0; }
   .article-list li:first-child h3 { font-size: 25px; }

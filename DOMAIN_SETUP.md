@@ -41,6 +41,7 @@ create a redirect loop with the old-domain rule.
 | --- | --- |
 | stockboy | `thorneloe.ai/stockboy*` |
 | ai-jobs | `thorneloe.ai/job*`, `thorneloe.ai/ai-jobs*`, `thorneloe.ai/aijobs*` |
+| pack-certified | `thorneloe.ai/amazon-packer*` |
 
 Each Worker validates its exact supported paths after the prefix route match.
 Stockboy normalizes `/stockboy` to `/stockboy/`. AI Jobs normalizes `/jobs` to
