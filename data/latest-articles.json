@@ -1,10 +1,16 @@
 [
   {
+    "title": "A New Benefit for AI for Software Engineers Subscribers",
+    "link": "https://www.aiforswes.com/p/a-new-benefit-for-ai-for-software",
+    "date": "2026-11-28",
+    "image_url": "https://substackcdn.com/image/fetch/$s_!bUPz!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff02adf9f-8016-472f-a445-28182a724fe9_1376x768.jpeg",
+    "local_image": "/static/article-cover.jpg"
+  },
+  {
     "title": "What to Do When Benchmarks Fail",
     "link": "https://www.aiforswes.com/p/what-to-do-when-benchmarks-fail",
     "date": "2026-11-25",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/d1a54787-def8-4fdb-95cd-b81a3d139288_1024x572.png",
-    "local_image": "/static/article-cover.jpg"
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/d1a54787-def8-4fdb-95cd-b81a3d139288_1024x572.png"
   },
   {
     "title": "Education Is AI’s Biggest Opportunity",
@@ -23,11 +29,5 @@
     "link": "https://www.aiforswes.com/p/jev-in-a-nutshell-and-5-ways-you",
     "date": "2026-09-25",
     "image_url": "https://substackcdn.com/image/fetch/$s_!cJXJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb6806c7-4fee-4340-9567-0d7830bf043d_1672x941.png"
-  },
-  {
-    "title": "AI Skills and Job Market, Q3 2026",
-    "link": "https://www.aiforswes.com/p/ai-skills-and-job-market-q3-2026",
-    "date": "2026-09-12",
-    "image_url": "https://substackcdn.com/image/fetch/$s_!rshF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8b61d7ee-92f9-4996-bb05-2d34ac09c132_1672x941.png"
   }
 ]
