@@ -94,8 +94,27 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .wip-grid .cardCopy { margin-top: var(--lb-space-5); }
 .wip-grid p { max-width: 62ch; }
 
+/* Experience timeline uses connected surface rows matching the site grid. */
+.experience-section { padding-top: var(--lb-space-8); }
+.experience-section > h2 { margin-bottom: 28px; }
+.experience-list { list-style: none; margin: 0; padding: 0; }
+.experience-row { grid-template-columns: minmax(140px, 190px) minmax(0, 1fr); gap: var(--lb-space-6); padding: 28px; align-items: start; }
+.experience-period { font: 400 13px/1.85 var(--lb-font-mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.experience-body { min-width: 0; }
+.experience-role { font-size: 19px; line-height: 1.3; letter-spacing: -.03em; }
+.experience-org { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+.experience-summary { font-size: 14px; line-height: 1.75; color: var(--ink); margin-top: 12px; }
+.experience-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+.experience-tags li {
+  font: 400 12px/1.4 var(--lb-font-mono);
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 3px 9px;
+}
+
 /* Article spans and original cover image are specific to the homepage. */
-.writing-section { padding-top: var(--lb-space-8); }
+.writing-section { margin-top: 72px; padding-top: var(--lb-space-6); }
 .writing-section > h2 { margin-bottom: 28px; }
 .article-list { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(160px, auto) minmax(160px, auto) minmax(180px, auto); list-style: none; margin: 0; padding: 0; }
 .article-list li { min-width: 0; }
@@ -130,6 +149,7 @@ footer { margin-top: 72px; padding: 30px 0 40px; display: flex; align-items: cen
   .lead { font-size: 15px; }
   .hero-secondary { font-size: 15px; }
   .card, .article-copy { padding: 22px; }
+  .experience-row { grid-template-columns: minmax(120px, 150px) minmax(0, 1fr); gap: var(--lb-space-5); padding: 22px; }
   .article-link h3 { font-size: 20px; }
   .article-list li:first-child h3 { font-size: 26px; }
 }
@@ -159,7 +179,12 @@ footer { margin-top: 72px; padding: 30px 0 40px; display: flex; align-items: cen
   .projects-section { margin-top: var(--lb-space-12); padding: 28px 0 32px; }
   .wip-section { margin-top: 28px; }
   .wip-grid .card { min-height: 0; }
-  .writing-section { padding-top: var(--lb-space-8); }
+  .experience-section { padding-top: var(--lb-space-8); }
+  .experience-section > h2 { margin-bottom: 23px; }
+  .experience-row { grid-template-columns: minmax(0, 1fr); gap: var(--lb-space-2); padding: 23px; }
+  .experience-summary { font-size: 13px; }
+  .writing-section { margin-top: var(--lb-space-12); padding-top: var(--lb-space-4); }
+  .writing-section > h2 { margin-bottom: 23px; }
   .article-copy { min-height: 170px; padding: 23px; gap: 14px; }
   .article-list li:first-child .article-copy { min-height: 0; }
   .article-list li:first-child h3 { font-size: 25px; }
