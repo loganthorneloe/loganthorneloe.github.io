@@ -23,13 +23,12 @@ class SiteBuildTests(unittest.TestCase):
         posts = build.parse_posts(xml)
         self.assertEqual([p['title'] for p in posts], ['AI & systems', 'Article'])
 
-    def test_articles_render_typographic_colophons_and_escape_titles(self):
+    def test_only_first_article_has_image_and_titles_are_escaped(self):
         post = {'title': '<script> & title', 'link': 'https://www.aiforswes.com/p/a',
                 'date': '2026-10-12', 'image_url': 'https://example.com/cover.jpg'}
         rendered = build.render_articles([post] * 5)
-        self.assertEqual(rendered.count('<img '), 0)
+        self.assertEqual(rendered.count('<img '), 1)
         self.assertEqual(rendered.count('class="article-link lb-tile"'), 5)
-        self.assertEqual(rendered.count('class="micro-colophon"'), 5)
         self.assertNotIn('<script>', rendered)
         self.assertIn('&lt;script&gt; &amp; title', rendered)
 
@@ -63,13 +62,10 @@ class SiteBuildTests(unittest.TestCase):
             self.assertLess(home.index('id="experience"'), home.index('id="writing"'))
             self.assertLess(home.index('id="writing"'), home.index('id="projects"'))
             self.assertIn('class="experience-list lb-rows"', home)
-            self.assertIn('<article class="card lb-tile" data-tool="ml" data-colophon="Two-minute ML">', home)
+            self.assertIn('<article class="card lb-tile" data-tool="ml">', home)
             self.assertIn('href="/#projects"', now)
-            self.assertIn('class="life-bg"', home)
-            self.assertIn('class="life-toggle"', home)
-            self.assertEqual(home.count('class="article-image"'), 0)
+            self.assertEqual(home.count('class="article-image"'), 1)
             self.assertEqual(home.count('class="article-link lb-tile"'), 5)
-            self.assertGreaterEqual(home.count('class="micro-colophon"'), 14)
 
 
 if __name__ == '__main__':
