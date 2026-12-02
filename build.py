@@ -9,6 +9,7 @@ import html
 import json
 from pathlib import Path
 from email.utils import parsedate_to_datetime
+import qr
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
@@ -85,14 +86,14 @@ def render_articles(posts):
     cards = []
     for index, post in enumerate(posts[:5]):
         date = dt.date.fromisoformat(post["date"])
-        title = html.escape(post["title"], quote=True)
         accent = accents[index % len(accents)]
+        qr_svg = qr.render_svg(post["link"])
         cards.append(
             f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}" '
-            f'data-colophon="{title}" data-accent="{accent}">'
+            f'data-accent="{accent}">'
             '<div class="article-copy"><div class="article-meta">'
             f'<time datetime="{date.isoformat()}">{date:%b} {date.day}, {date.year}</time>'
-            '<canvas class="micro-colophon" width="60" height="16" aria-hidden="true"></canvas>'
+            f'<span class="article-qr-frame">{qr_svg}</span>'
             f'</div><h3>{html.escape(post["title"])}</h3>'
             '</div></a></li>'
         )
