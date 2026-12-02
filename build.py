@@ -81,18 +81,19 @@ def load_posts(root, offline=False):
 
 
 def render_articles(posts):
+    accents = ("red", "blue", "green", "rose", "purple")
     cards = []
     for index, post in enumerate(posts[:5]):
         date = dt.date.fromisoformat(post["date"])
-        image = ""
-        source = post.get("local_image") or post.get("image_url")
-        if index == 0 and source:
-            image = (f'<img class="article-image" src="{html.escape(source, quote=True)}" '
-                     'alt="" loading="lazy" decoding="async" width="1672" height="941">')
+        title = html.escape(post["title"], quote=True)
+        accent = accents[index % len(accents)]
         cards.append(
-            f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}">'
-            f'{image}<div class="article-copy"><time datetime="{date.isoformat()}">'
-            f'{date:%b} {date.day}, {date.year}</time><h3>{html.escape(post["title"])}</h3>'
+            f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}" '
+            f'data-colophon="{title}" data-accent="{accent}">'
+            '<div class="article-copy"><div class="article-meta">'
+            f'<time datetime="{date.isoformat()}">{date:%b} {date.day}, {date.year}</time>'
+            '<canvas class="micro-colophon" width="60" height="16" aria-hidden="true"></canvas>'
+            f'</div><h3>{html.escape(post["title"])}</h3>'
             '</div></a></li>'
         )
     return "\n".join(cards)
