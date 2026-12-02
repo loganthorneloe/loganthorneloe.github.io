@@ -297,9 +297,51 @@ renderColophons();
     });
   }
 
+  const OPEN_PAPER_EXCLUSIONS = 'a, button, input, select, textarea, .lb-tile, .lb-row, .lb-header, .hero-copy, .hero-art, .lb-list, .hero-socials';
+  const WAKE_MOTIFS = [
+    [[0, 0], [1, 0], [0, 1], [1, -1]],
+    [[0, 0], [-1, 0], [0, 1], [-1, -1]],
+    [[0, 0], [1, 0], [0, -1], [1, 1]],
+    [[0, 0], [0, 1], [1, 0]]
+  ];
+  let lastWakeTime = 0;
+  let lastWakeX = -999;
+  let lastWakeY = -999;
+
+  function localPopulation(cx, cy, radius) {
+    let total = 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      const y = ((cy + dy) % rows + rows) % rows;
+      const rowOffset = y * cols;
+      for (let dx = -radius; dx <= radius; dx++) {
+        const x = ((cx + dx) % cols + cols) % cols;
+        total += grid[rowOffset + x];
+      }
+    }
+    return total;
+  }
+
+  document.addEventListener('pointermove', (event) => {
+    if (!running || event.pointerType === 'touch') return;
+    if (event.target.closest(OPEN_PAPER_EXCLUSIONS)) return;
+    const now = performance.now();
+    if (now - lastWakeTime < 85) return;
+    const gx = Math.floor(event.clientX / CELL);
+    const gy = Math.floor(event.clientY / CELL);
+    if (Math.hypot(gx - lastWakeX, gy - lastWakeY) < 2) return;
+    lastWakeTime = now;
+    lastWakeX = gx;
+    lastWakeY = gy;
+    if (localPopulation(gx, gy, 3) >= 10) return;
+    const motif = WAKE_MOTIFS[Math.floor(Math.random() * WAKE_MOTIFS.length)];
+    motif.forEach(([ox, oy]) => setCell(gx + ox, gy + oy, 1));
+    draw();
+  }, { passive: true });
+
   document.addEventListener('click', (event) => {
+    if (!running) return;
     if (window.getSelection && String(window.getSelection()).length > 0) return;
-    if (event.target.closest('a, button, input, select, textarea, .lb-tile, .lb-row, .lb-header, .hero-copy, .hero-art, .lb-list, .hero-socials')) {
+    if (event.target.closest(OPEN_PAPER_EXCLUSIONS)) {
       return;
     }
     const gx = Math.floor(event.clientX / CELL);
