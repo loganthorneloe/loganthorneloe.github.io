@@ -56,6 +56,9 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('content="0;url=/now/"', about)
             for page in [home, now]:
                 self.assertIn('href="/now/">Now</a>', page)
+            self.assertIn('href="https://pass.aiforswes.com/"', home)
+            self.assertIn('href="https://learn.aiforswes.com/"', home)
+            self.assertIn('href="https://learn.aiforswes.com/"', now)
             self.assertIn('href="https://thorneloe.ai/jobs/"', home)
             self.assertIn('href="https://thorneloe.ai/stockboy/"', home)
             self.assertIn('href="https://thorneloe.ai/amazon-packer/"', home)

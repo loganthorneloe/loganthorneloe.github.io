@@ -77,4 +77,4 @@ IRONWAKE is a playable work in progress linked from the homepage at `/ironwake/`
 
 Garmin Watch Faces (`loganthorneloe/garmin-watch`) is a completed project whose homepage tile is temporarily hidden in a comment in `templates/home.html`. The public repository houses Sector and Ember in separate face folders, with source, installable releases, and USB cable-install instructions for both.
 
-AI for Software Engineers, AI Dev Pass, and AI Foundations Roadmap lead the homepage project grid. AI Dev Pass links to `/devpass`. Cloudflare permanently redirects `/devpass` and `/devpass/` to `https://www.aiforswes.com/perks`. Both `aidevpass.com` and `www.aidevpass.com` also redirect there, preserving query strings.
+AI for Software Engineers, AI Dev Pass, and AI Foundations Roadmap lead the homepage project grid. AI Dev Pass links directly to `https://pass.aiforswes.com/`, and AI Foundations Roadmap links directly to `https://learn.aiforswes.com/`.
