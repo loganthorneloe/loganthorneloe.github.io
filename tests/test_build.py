@@ -96,6 +96,7 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('href="https://thorneloe.ai/jobs/"', home)
             self.assertIn('href="https://thorneloe.ai/stockboy/"', home)
             self.assertIn('href="https://thorneloe.ai/amazon-packer/"', home)
+            self.assertIn('href="https://x.com/i/lists/2129243696566575528"', home)
             self.assertLess(home.index('id="experience"'), home.index('id="writing"'))
             self.assertLess(home.index('id="writing"'), home.index('id="projects"'))
             self.assertIn('class="experience-list lb-rows"', home)
