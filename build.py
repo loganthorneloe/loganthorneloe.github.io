@@ -190,6 +190,13 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
                                        ("brand_version", "vendor/logan-brand/brand.css"),
                                        ("planet_light_version", "hero-planet-light.png"),
                                        ("planet_dark_version", "hero-planet-dark.png")]}
+    icons_hash = hashlib.sha256()
+    icons_dir = root / "static/project-icons"
+    if icons_dir.is_dir():
+        for icon_path in sorted(icons_dir.glob("*.svg")):
+            icons_hash.update(icon_path.name.encode())
+            icons_hash.update(icon_path.read_bytes())
+    versions["project_icons_version"] = icons_hash.hexdigest()[:12]
     pages = [
         ("home.html", "index.html", "Logan Thorneloe — Work, writing & projects", "/",
          "I build AI systems, write AI for Software Engineers, and build other projects on the side."),

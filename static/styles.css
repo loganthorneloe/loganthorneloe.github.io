@@ -71,9 +71,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .card[data-tool=research] { --accent: var(--lb-category-5); }
 .card[data-tool=atx-list] { --accent: var(--lb-category-4); }
 .cardTop { display: flex; align-items: center; gap: var(--lb-space-4); }
-.icon { display: grid; place-items: center; color: var(--accent); width: 36px; height: 36px; }
-.icon svg, .icon img { width: 32px; height: 32px; object-fit: contain; }
+.icon { display: grid; place-items: center; color: var(--accent); width: 68px; height: 68px; }
+.icon svg, .icon img { width: 66px; height: 66px; object-fit: contain; }
 .icon img { display: block; }
+.icon .project-icon { box-sizing: content-box; border: 1px solid var(--line); background: #131a2e; }
 .icon .newsletterLogoDark, .icon .stockboyLogoDark,
 [data-theme=dark] .icon .newsletterLogoLight, [data-theme=dark] .icon .stockboyLogoLight { display: none; }
 [data-theme=dark] .icon .newsletterLogoDark, [data-theme=dark] .icon .stockboyLogoDark { display: block; }
