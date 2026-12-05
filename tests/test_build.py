@@ -23,14 +23,45 @@ class SiteBuildTests(unittest.TestCase):
         posts = build.parse_posts(xml)
         self.assertEqual([p['title'] for p in posts], ['AI & systems', 'Article'])
 
-    def test_only_first_article_has_image_and_titles_are_escaped(self):
+    def test_all_six_articles_have_images_and_titles_are_escaped(self):
         post = {'title': '<script> & title', 'link': 'https://www.aiforswes.com/p/a',
-                'date': '2026-10-12', 'image_url': 'https://example.com/cover.jpg'}
-        rendered = build.render_articles([post] * 5)
-        self.assertEqual(rendered.count('<img '), 1)
-        self.assertEqual(rendered.count('class="article-link lb-tile"'), 5)
+                'date': '2026-10-12', 'image_url': 'https://example.com/cover.gif'}
+        rendered = build.render_articles([post] * 6)
+        self.assertEqual(rendered.count('<img '), 6)
+        self.assertEqual(rendered.count('class="article-link lb-tile"'), 6)
         self.assertNotIn('<script>', rendered)
         self.assertIn('&lt;script&gt; &amp; title', rendered)
+
+    def test_load_posts_caches_all_six_covers_and_prunes_stale_files(self):
+        items = []
+        for idx in range(1, 8):
+            items.append(
+                f'<item><title>Post {idx}</title>'
+                f'<link>https://www.aiforswes.com/p/post-{idx}</link>'
+                f'<pubDate>Mon, {idx:02} Oct 2026 12:00:00 GMT</pubDate>'
+                f'<enclosure url="https://example.com/img-{idx}.gif" type="image/gif"/></item>'
+            )
+        xml = ('<rss><channel>' + ''.join(items) + '</channel></rss>').encode()
+
+        def fake_fetch(url):
+            if url == build.FEED_URL:
+                return xml
+            return b'GIF89a\x01\x00\x01\x00'
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            covers_dir = root / build.COVERS_DIR
+            covers_dir.mkdir(parents=True)
+            stale = covers_dir / 'stale-old-post.gif'
+            stale.write_bytes(b'old')
+            with patch.object(build, 'fetch', side_effect=fake_fetch):
+                posts = build.load_posts(root)
+            self.assertEqual(len(posts), 6)
+            self.assertFalse(stale.exists())
+            for post in posts:
+                self.assertTrue(post['local_image'].startswith('/static/article-covers/'))
+                self.assertTrue(post['local_image'].endswith('.gif'))
+                self.assertTrue((root / post['local_image'].lstrip('/')).is_file())
 
     def test_unavailable_feed_retains_cached_articles(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -67,8 +98,8 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('class="experience-list lb-rows"', home)
             self.assertIn('<article class="card lb-tile" data-tool="ml">', home)
             self.assertIn('href="/#projects"', now)
-            self.assertEqual(home.count('class="article-image"'), 1)
-            self.assertEqual(home.count('class="article-link lb-tile"'), 5)
+            self.assertEqual(home.count('class="article-image"'), 6)
+            self.assertEqual(home.count('class="article-link lb-tile"'), 6)
 
 
 if __name__ == '__main__':

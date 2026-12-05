@@ -2,7 +2,7 @@
 
 Personal website for https://thorneloe.ai.
 
-The homepage contains work experience, the five latest AI for Software Engineers articles, and projects. AI Jobs and Stockboy use `/jobs/` and `/stockboy/` on `thorneloe.ai`. `/roadmap` redirects to the existing learning site; the newsletter remains at `aiforswes.com`. Unpublished projects are not clickable. Only the newest article has a cover image.
+The homepage contains work experience, the six latest AI for Software Engineers articles, and projects. AI Jobs and Stockboy use `/jobs/` and `/stockboy/` on `thorneloe.ai`. `/roadmap` redirects to the existing learning site; the newsletter remains at `aiforswes.com`. Unpublished projects are not clickable. Each of the six latest articles displays its cover thumbnail in a two-column grid.
 
 `/now/` contains current work, experience, and principles. The shared navigation links directly to the Now page, and `/about/` redirects there. The legacy `projects.html` and `articles.html` URLs redirect to their homepage sections. `CNAME` sets the canonical personal domain to `thorneloe.ai`. Cloudflare permanently redirects `loganthorneloe.com` to its matching new URLs. The former tools domain is retired; the `logan-tools/` directory is an inactive archive.
 
@@ -22,9 +22,9 @@ python3 build.py
 python3 -m unittest discover -s tests
 ```
 
-A normal build refreshes the public newsletter RSS feed, caches five posts in `data/latest-articles.json`, and saves the first cover to `static/article-cover.jpg`. If the feed is unavailable, it retains cached articles. Styles and scripts use content hashes to invalidate browser caches. No GitHub API is used.
+A normal build refreshes the public newsletter RSS feed, caches six posts in `data/latest-articles.json`, and saves their covers under `static/article-covers/`. If the feed is unavailable, it retains cached articles. Styles and scripts use content hashes to invalidate browser caches. No GitHub API is used.
 
-The existing GitHub Actions workflow runs on main pushes and daily at midnight UTC, rebuilds the pages, and commits changed generated pages, article metadata, and the cover image. The workflow uploads only the public site files and deploys them with GitHub Pages Actions.
+The existing GitHub Actions workflow runs on main pushes and daily at midnight UTC, rebuilds the pages, and commits changed generated pages, article metadata, and the cover images. The workflow uploads only the public site files and deploys them with GitHub Pages Actions.
 
 ## Shared brand kit
 

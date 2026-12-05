@@ -8,6 +8,7 @@ import hashlib
 import html
 import json
 from pathlib import Path
+import re
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -16,12 +17,36 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 FEED_URL = "https://www.aiforswes.com/feed"
 SITE_URL = "https://thorneloe.ai"
+POST_COUNT = 6
+COVERS_DIR = "static/article-covers"
 
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": "LoganThorneloeSite/1.0"})
     with urlopen(request, timeout=20) as response:
         return response.read()
+
+
+def image_extension(url, payload=b""):
+    if payload.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif"
+    if payload.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if len(payload) >= 12 and payload[:4] == b"RIFF" and payload[8:12] == b"WEBP":
+        return ".webp"
+    if payload.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    suffix = Path(urlparse(url).path).suffix.lower()
+    if suffix in {".gif", ".png", ".webp", ".jpg", ".jpeg"}:
+        return ".jpg" if suffix == ".jpeg" else suffix
+    return ".jpg"
+
+
+def cover_slug(post):
+    path = urlparse(post["link"]).path.strip("/")
+    raw = path.split("/")[-1] if path else post["title"]
+    slug = re.sub(r"[^a-z0-9-]+", "-", raw.lower()).strip("-")
+    return slug or hashlib.sha256(post["link"].encode()).hexdigest()[:12]
 
 
 def parse_posts(xml):
@@ -45,7 +70,7 @@ def parse_posts(xml):
             image = ""
         posts.append({"title": title, "link": link, "date": date.isoformat(), "image_url": image})
         seen.add(link)
-    return sorted(posts, key=lambda p: p["date"], reverse=True)[:5]
+    return sorted(posts, key=lambda p: p["date"], reverse=True)[:POST_COUNT]
 
 
 def load_posts(root, offline=False):
@@ -54,27 +79,44 @@ def load_posts(root, offline=False):
     if offline:
         if not cached:
             raise ValueError("No cached articles available for an offline build")
-        return cached
+        return cached[:POST_COUNT]
     try:
         posts = parse_posts(fetch(FEED_URL))
-        if len(posts) < 5:
-            raise ValueError("Feed did not contain five valid articles")
+        if len(posts) < POST_COUNT:
+            raise ValueError(f"Feed did not contain {POST_COUNT} valid articles")
     except Exception as error:
         if not cached:
             raise
         print(f"Using cached articles: {error}")
-        return cached
-    cover = root / "static/article-cover.jpg"
-    first = posts[0]
-    if (cached and cached[0].get("image_url") == first["image_url"]
-            and cached[0].get("local_image") and cover.exists()):
-        first["local_image"] = cached[0]["local_image"]
-    elif first["image_url"]:
+        return cached[:POST_COUNT]
+    covers_dir = root / COVERS_DIR
+    covers_dir.mkdir(parents=True, exist_ok=True)
+    cached_by_url = {
+        item["image_url"]: item["local_image"]
+        for item in cached
+        if item.get("image_url") and item.get("local_image", "").startswith(f"/{COVERS_DIR}/")
+    }
+    kept_files = set()
+    for post in posts:
+        image_url = post["image_url"]
+        if not image_url:
+            continue
+        existing = cached_by_url.get(image_url)
+        if existing and (root / existing.lstrip("/")).is_file():
+            post["local_image"] = existing
+            kept_files.add(Path(existing).name)
+            continue
         try:
-            cover.write_bytes(fetch(first["image_url"]))
-            first["local_image"] = "/static/article-cover.jpg"
+            payload = fetch(image_url)
+            filename = f"{cover_slug(post)}{image_extension(image_url, payload)}"
+            (covers_dir / filename).write_bytes(payload)
+            post["local_image"] = f"/{COVERS_DIR}/{filename}"
+            kept_files.add(filename)
         except Exception as error:
-            print(f"Using remote article cover: {error}")
+            print(f"Using remote article cover for {post['title']}: {error}")
+    for stale in covers_dir.iterdir():
+        if stale.is_file() and stale.name not in kept_files:
+            stale.unlink()
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n")
     return posts
@@ -82,13 +124,13 @@ def load_posts(root, offline=False):
 
 def render_articles(posts):
     cards = []
-    for index, post in enumerate(posts[:5]):
+    for post in posts[:POST_COUNT]:
         date = dt.date.fromisoformat(post["date"])
         image = ""
         source = post.get("local_image") or post.get("image_url")
-        if index == 0 and source:
+        if source:
             image = (f'<img class="article-image" src="{html.escape(source, quote=True)}" '
-                     'alt="" loading="lazy" decoding="async" width="1672" height="941">')
+                     'alt="" loading="lazy" decoding="async" width="1280" height="720">')
         cards.append(
             f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}">'
             f'{image}<div class="article-copy"><time datetime="{date.isoformat()}">'

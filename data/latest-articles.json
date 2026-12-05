@@ -4,30 +4,41 @@
     "link": "https://www.aiforswes.com/p/intent-debt-and-the-future-of-work",
     "date": "2026-12-04",
     "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/5bd6eba1-f4bd-4536-b680-7dc538402611_1280x720.gif",
-    "local_image": "/static/article-cover.jpg"
+    "local_image": "/static/article-covers/intent-debt-and-the-future-of-work.gif"
   },
   {
     "title": "A New Benefit for AI for Software Engineers Subscribers",
     "link": "https://www.aiforswes.com/p/a-new-benefit-for-ai-for-software",
     "date": "2026-11-28",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/be3f513d-7903-4756-8f9e-5ed7e35e59cc_1280x720.gif"
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/be3f513d-7903-4756-8f9e-5ed7e35e59cc_1280x720.gif",
+    "local_image": "/static/article-covers/a-new-benefit-for-ai-for-software.gif"
   },
   {
     "title": "What to Do When Benchmarks Fail",
     "link": "https://www.aiforswes.com/p/what-to-do-when-benchmarks-fail",
     "date": "2026-11-25",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/88582229-8f19-46dc-8301-8d273cf990b6_1280x720.gif"
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/88582229-8f19-46dc-8301-8d273cf990b6_1280x720.gif",
+    "local_image": "/static/article-covers/what-to-do-when-benchmarks-fail.gif"
   },
   {
     "title": "Education Is AI’s Biggest Opportunity",
     "link": "https://www.aiforswes.com/p/education-is-ais-biggest-opportunity",
     "date": "2026-10-31",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/aa4699cd-d381-4a77-9a4e-51628ca8ec57_1280x720.gif"
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/aa4699cd-d381-4a77-9a4e-51628ca8ec57_1280x720.gif",
+    "local_image": "/static/article-covers/education-is-ais-biggest-opportunity.gif"
   },
   {
     "title": "My Skill for More Productive Deep Research",
     "link": "https://www.aiforswes.com/p/my-skill-for-more-productive-deep",
     "date": "2026-10-27",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/01726f41-4d8e-4515-8741-f8820db38ae0_1280x720.png"
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/01726f41-4d8e-4515-8741-f8820db38ae0_1280x720.png",
+    "local_image": "/static/article-covers/my-skill-for-more-productive-deep.png"
+  },
+  {
+    "title": "Jev in a Nutshell & 5 Ways You Could Be Using It Right Now",
+    "link": "https://www.aiforswes.com/p/jev-in-a-nutshell-and-5-ways-you",
+    "date": "2026-09-25",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/d68d0ad3-616b-431d-a95a-94eb909ee0ba_1280x720.gif",
+    "local_image": "/static/article-covers/jev-in-a-nutshell-and-5-ways-you.gif"
   }
 ]
