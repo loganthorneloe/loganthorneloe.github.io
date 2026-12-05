@@ -49,6 +49,36 @@ def cover_slug(post):
     return slug or hashlib.sha256(post["link"].encode()).hexdigest()[:12]
 
 
+CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}encoded"
+
+
+def clean_text(raw):
+    text = html.unescape(re.sub(r"<[^>]+>", "", raw or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def truncate_excerpt(text, limit=160):
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-—–")
+    return f"{cut}…"
+
+
+def extract_excerpt(item):
+    desc = clean_text(item.findtext("description", ""))
+    if desc:
+        return truncate_excerpt(desc)
+    encoded = item.findtext(CONTENT_NS, "")
+    for match in re.findall(r"<p[^>]*>(.*?)</p>", encoded, flags=re.S | re.I):
+        text = clean_text(match)
+        if not text:
+            continue
+        if len(text) < 30 and re.match(r"^(hi|hello|hey)\b.*!$", text, flags=re.I):
+            continue
+        return truncate_excerpt(text)
+    return ""
+
+
 def parse_posts(xml):
     posts = []
     seen = set()
@@ -68,7 +98,13 @@ def parse_posts(xml):
         image = enclosure.get("url", "") if enclosure is not None else ""
         if urlparse(image).scheme != "https":
             image = ""
-        posts.append({"title": title, "link": link, "date": date.isoformat(), "image_url": image})
+        posts.append({
+            "title": title,
+            "link": link,
+            "date": date.isoformat(),
+            "image_url": image,
+            "excerpt": extract_excerpt(item),
+        })
         seen.add(link)
     return sorted(posts, key=lambda p: p["date"], reverse=True)[:POST_COUNT]
 
@@ -131,11 +167,13 @@ def render_articles(posts):
         if source:
             image = (f'<img class="article-image" src="{html.escape(source, quote=True)}" '
                      'alt="" loading="lazy" decoding="async" width="1280" height="720">')
+        excerpt = post.get("excerpt", "").strip()
+        excerpt_html = f'<p class="article-excerpt">{html.escape(excerpt)}</p>' if excerpt else ""
         cards.append(
             f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}">'
             f'{image}<div class="article-copy"><time datetime="{date.isoformat()}">'
             f'{date:%b} {date.day}, {date.year}</time><h3>{html.escape(post["title"])}</h3>'
-            '</div></a></li>'
+            f'{excerpt_html}</div></a></li>'
         )
     return "\n".join(cards)
 

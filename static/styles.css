@@ -134,10 +134,20 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .article-list { grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .article-list li { min-width: 0; }
 .article-link { height: 100%; padding: 0; gap: 0; }
-.article-copy { display: flex; flex-direction: column; justify-content: space-between; gap: var(--lb-space-3); flex: 1; padding: var(--lb-space-5) var(--lb-space-6) var(--lb-space-6); }
+.article-copy { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; flex: 1; padding: var(--lb-space-5) var(--lb-space-6) var(--lb-space-6); }
 .article-link time { font: 400 var(--lb-text-small)/1.5 var(--lb-font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.article-link h3 { font-size: 20px; line-height: 1.38; letter-spacing: -.035em; }
+.article-link h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.035em; }
+.article-excerpt {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .article-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); background: #101527; }
+.writing-actions { margin-top: var(--lb-space-5); }
 
 /* The kit supplies the borderless numbered reading lists. */
 .about-page { margin-inline: auto; padding-top: var(--lb-space-12); }

@@ -25,12 +25,15 @@ class SiteBuildTests(unittest.TestCase):
 
     def test_all_six_articles_have_images_and_titles_are_escaped(self):
         post = {'title': '<script> & title', 'link': 'https://www.aiforswes.com/p/a',
-                'date': '2026-10-12', 'image_url': 'https://example.com/cover.gif'}
+                'date': '2026-10-12', 'image_url': 'https://example.com/cover.gif',
+                'excerpt': '<b>Opening</b> & summary'}
         rendered = build.render_articles([post] * 6)
         self.assertEqual(rendered.count('<img '), 6)
         self.assertEqual(rendered.count('class="article-link lb-tile"'), 6)
+        self.assertEqual(rendered.count('class="article-excerpt"'), 6)
         self.assertNotIn('<script>', rendered)
         self.assertIn('&lt;script&gt; &amp; title', rendered)
+        self.assertIn('&lt;b&gt;Opening&lt;/b&gt; &amp; summary', rendered)
 
     def test_load_posts_caches_all_six_covers_and_prunes_stale_files(self):
         items = []
@@ -100,6 +103,8 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('href="/#projects"', now)
             self.assertEqual(home.count('class="article-image"'), 6)
             self.assertEqual(home.count('class="article-link lb-tile"'), 6)
+            self.assertEqual(home.count('class="article-excerpt"'), 6)
+            self.assertIn('href="https://www.aiforswes.com/archive"', home)
 
 
 if __name__ == '__main__':
