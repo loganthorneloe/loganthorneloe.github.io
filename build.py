@@ -149,7 +149,9 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
                 for name, filename in [("styles_version", "styles.css"), ("script_version", "app.js"),
                                        ("tokens_version", "vendor/logan-brand/tokens.css"),
                                        ("fonts_version", "vendor/logan-brand/fonts.css"),
-                                       ("brand_version", "vendor/logan-brand/brand.css")]}
+                                       ("brand_version", "vendor/logan-brand/brand.css"),
+                                       ("planet_light_version", "hero-planet-light.png"),
+                                       ("planet_dark_version", "hero-planet-dark.png")]}
     pages = [
         ("home.html", "index.html", "Logan Thorneloe — Work, writing & projects", "/",
          "I build AI systems, write AI for Software Engineers, and build other projects on the side."),
@@ -160,10 +162,9 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
         content = (root / "templates" / template).read_text().replace("{{ articles }}", render_articles(posts))
         values = {"title": html.escape(title), "description": html.escape(description, quote=True),
                   "canonical": SITE_URL + route, **versions}
-        page = base
+        page = base.replace("{{ content }}", content)
         for key, value in values.items():
             page = page.replace("{{ " + key + " }}", value)
-        page = page.replace("{{ content }}", content)
         target = root / destination
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page)
