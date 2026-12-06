@@ -56,7 +56,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .hero-social:focus-visible { outline-offset: -4px; }
 .hero-social svg { width: 18px; height: 18px; display: block; }
 
-.projects-section { margin-top: 72px; padding: 36px 0 40px; }
+.projects-section { margin-top: 72px; padding: 0 0 40px; }
 .section-heading { margin-bottom: 28px; }
 .card { --accent: var(--ink); gap: 0; padding: 28px 28px 24px; }
 /* Project identities use the shared palette, including its dark-theme variants. */
@@ -106,7 +106,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .wip-grid p { max-width: 62ch; }
 
 /* Experience timeline uses connected surface rows matching the site grid. */
-.experience-section { padding-top: var(--lb-space-8); }
+.experience-section { padding-top: 40px; }
 .experience-section > h2 { margin-bottom: 28px; }
 .experience-list { list-style: none; margin: 0; padding: 0; }
 .experience-row { grid-template-columns: 44px minmax(0, 1fr); gap: var(--lb-space-5); padding: 28px; align-items: start; }
@@ -132,7 +132,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Two-column writing grid with 16:9 covers on all six recent articles. */
-.writing-section { margin-top: 72px; padding-top: var(--lb-space-6); }
+.writing-section { margin-top: 72px; padding-top: 0; }
 .writing-section > h2 { margin-bottom: 28px; }
 .article-list { grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .article-list li { min-width: 0; }
@@ -229,14 +229,14 @@ footer { margin-top: 72px; padding: 30px 0 40px; display: flex; align-items: cen
   .grid > [data-tool=newsletter] .cardCopy { margin-top: var(--lb-space-6); padding-top: 0; }
   .grid > [data-tool=newsletter] h3 { font-size: 25px; }
   .grid > [data-tool=newsletter] p { font-size: 13px; max-width: 48ch; }
-  .projects-section { margin-top: var(--lb-space-12); padding: 28px 0 32px; }
+  .projects-section { margin-top: 56px; padding: 0 0 32px; }
   .wip-section { margin-top: 28px; }
   .wip-grid .card { min-height: 0; }
-  .experience-section { padding-top: var(--lb-space-8); }
+  .experience-section { padding-top: 24px; }
   .experience-section > h2 { margin-bottom: 23px; }
   .experience-row { grid-template-columns: minmax(0, 1fr); gap: var(--lb-space-3); padding: 23px; }
   .experience-summary { font-size: 13px; }
-  .writing-section { margin-top: var(--lb-space-12); padding-top: var(--lb-space-4); }
+  .writing-section { margin-top: 56px; padding-top: 0; }
   .writing-section > h2 { margin-bottom: 23px; }
   .article-copy { padding: 20px 23px 23px; gap: 10px; }
   .article-link h3 { font-size: 20px; }
