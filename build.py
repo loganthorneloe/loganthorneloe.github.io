@@ -42,6 +42,77 @@ def image_extension(url, payload=b""):
     return ".jpg"
 
 
+def extract_first_gif_frame(data):
+    """Return a single-frame static GIF when data is an animated GIF, else None."""
+    if len(data) < 13 or data[:6] not in (b"GIF87a", b"GIF89a"):
+        return None
+    pos = 13
+    packed = data[10]
+    if packed & 0x80:
+        pos += 3 * (1 << ((packed & 0x07) + 1))
+    header = data[:pos]
+
+    def skip_subblocks(index):
+        while index < len(data):
+            size = data[index]
+            index += 1
+            if size == 0:
+                return index
+            index += size
+        return index
+
+    first_frame = None
+    pending_gce = b""
+    frames = 0
+    while pos < len(data):
+        marker = data[pos]
+        if marker == 0x3B:
+            break
+        if marker == 0x21:
+            start = pos
+            label = data[pos + 1] if pos + 1 < len(data) else 0
+            pos = skip_subblocks(pos + 2)
+            if label == 0xF9 and first_frame is None:
+                pending_gce = data[start:pos]
+        elif marker == 0x2C:
+            start = pos
+            if pos + 10 > len(data):
+                break
+            img_packed = data[pos + 9]
+            pos += 10
+            if img_packed & 0x80:
+                pos += 3 * (1 << ((img_packed & 0x07) + 1))
+            pos += 1
+            pos = skip_subblocks(pos)
+            frames += 1
+            if first_frame is None:
+                first_frame = header + pending_gce + data[start:pos] + b"\x3B"
+            elif frames >= 2:
+                return first_frame
+        else:
+            break
+    return None
+
+
+def ensure_static_cover(root, local_image):
+    """Create a sibling static first-frame GIF for reduced-motion users when animated."""
+    if not local_image or not local_image.endswith(".gif"):
+        return None
+    source_path = root / local_image.lstrip("/")
+    if not source_path.is_file():
+        return None
+    static_name = f"{source_path.stem}-static.gif"
+    static_path = source_path.with_name(static_name)
+    static_bytes = extract_first_gif_frame(source_path.read_bytes())
+    if not static_bytes:
+        if static_path.is_file():
+            static_path.unlink()
+        return None
+    if not static_path.is_file() or static_path.read_bytes() != static_bytes:
+        static_path.write_bytes(static_bytes)
+    return f"/{COVERS_DIR}/{static_name}"
+
+
 def cover_slug(post):
     path = urlparse(post["link"]).path.strip("/")
     raw = path.split("/")[-1] if path else post["title"]
@@ -150,6 +221,11 @@ def load_posts(root, offline=False):
             kept_files.add(filename)
         except Exception as error:
             print(f"Using remote article cover for {post['title']}: {error}")
+    for post in posts:
+        static_image = ensure_static_cover(root, post.get("local_image"))
+        if static_image:
+            post["static_image"] = static_image
+            kept_files.add(Path(static_image).name)
     for stale in covers_dir.iterdir():
         if stale.is_file() and stale.name not in kept_files:
             stale.unlink()
@@ -158,15 +234,23 @@ def load_posts(root, offline=False):
     return posts
 
 
-def render_articles(posts):
+def render_articles(posts, root=None):
     cards = []
     for post in posts[:POST_COUNT]:
         date = dt.date.fromisoformat(post["date"])
         image = ""
         source = post.get("local_image") or post.get("image_url")
+        static_source = post.get("static_image")
+        if not static_source and root is not None:
+            static_source = ensure_static_cover(root, post.get("local_image"))
         if source:
-            image = (f'<img class="article-image" src="{html.escape(source, quote=True)}" '
-                     'alt="" loading="lazy" decoding="async" width="1280" height="720">')
+            img_tag = (f'<img class="article-image" src="{html.escape(source, quote=True)}" '
+                       'alt="" loading="lazy" decoding="async" width="1280" height="720">')
+            if static_source:
+                image = (f'<picture><source srcset="{html.escape(static_source, quote=True)}" '
+                         f'media="(prefers-reduced-motion: reduce)">{img_tag}</picture>')
+            else:
+                image = img_tag
         excerpt = post.get("excerpt", "").strip()
         excerpt_html = f'<p class="article-excerpt">{html.escape(excerpt)}</p>' if excerpt else ""
         cards.append(
@@ -204,9 +288,11 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
          "What Logan Thorneloe is working on, his experience, and what he believes."),
     ]
     for template, destination, title, route, description in pages:
-        content = (root / "templates" / template).read_text().replace("{{ articles }}", render_articles(posts))
+        content = (root / "templates" / template).read_text().replace("{{ articles }}", render_articles(posts, root=root))
         values = {"title": html.escape(title), "description": html.escape(description, quote=True),
-                  "canonical": SITE_URL + route, **versions}
+                  "canonical": SITE_URL + route,
+                  "nav_now_current": ' aria-current="page"' if route == "/now/" else "",
+                  **versions}
         page = base.replace("{{ content }}", content)
         for key, value in values.items():
             page = page.replace("{{ " + key + " }}", value)

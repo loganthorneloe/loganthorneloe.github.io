@@ -4,8 +4,11 @@
   const storageKey = 'logan-brand-theme';
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch { /* Storage can be disabled. */ }
-  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-  if (!['light', 'dark'].includes(root.dataset.theme)) root.dataset.theme = 'light';
+  if (saved === 'light' || saved === 'dark') {
+    root.dataset.theme = saved;
+  } else {
+    root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
 
   function init() {
     const toggles = document.querySelectorAll('[data-lb-theme-toggle]');
@@ -40,6 +43,14 @@
           setOpen(false);
           button.focus();
         }
+      });
+      header.addEventListener('focusout', event => {
+        if (header.hasAttribute('data-menu-open') && event.relatedTarget && !header.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('click', event => {
+        if (header.hasAttribute('data-menu-open') && !header.contains(event.target)) setOpen(false);
       });
       const mobile = matchMedia('(max-width: 650px)');
       mobile.addEventListener('change', () => {

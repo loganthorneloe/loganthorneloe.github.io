@@ -5,7 +5,6 @@ function setTheme(theme, save = false) {
   root.dataset.theme = dark ? 'dark' : 'light';
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
   button.setAttribute('aria-label', label);
-  button.setAttribute('aria-pressed', String(dark));
   button.title = label;
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--lb-canvas').trim();
   if (save) try { localStorage.setItem('logan-theme', root.dataset.theme); } catch {}
@@ -35,6 +34,11 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('click', (event) => {
   if (!header.contains(event.target)) setMenu(false);
+});
+header.addEventListener('focusout', (event) => {
+  if (header.hasAttribute('data-menu-open') && event.relatedTarget && !header.contains(event.relatedTarget)) {
+    setMenu(false);
+  }
 });
 window.matchMedia('(max-width:650px)').addEventListener('change', event => {
   if (event.matches && primaryNav.contains(document.activeElement)) menuButton.focus();

@@ -67,7 +67,9 @@
 }
 .lb-link { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .lb-action { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--lb-text-control); font-weight: 600; text-decoration: none; }
-.lb-root :where(.lb-link, .lb-action):is(:hover, :focus-visible) { color: var(--lb-red); }
+.lb-root :where(.lb-link, .lb-action):is(:hover, :focus-visible) {
+  color: var(--lb-red); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px;
+}
 .lb-wordmark {
   display: inline-flex; align-items: center; flex-shrink: 0; color: var(--lb-ink);
   font: 600 1.25rem/1.25 var(--lb-font-heading); letter-spacing: -.055em; text-decoration: none;

@@ -88,8 +88,15 @@ class SiteBuildTests(unittest.TestCase):
             self.assertNotIn('{{', home + now)
             self.assertIn('https://thorneloe.ai/now/', now)
             self.assertIn('content="0;url=/now/"', about)
+            self.assertIn('href="/now/">Now</a>', home)
+            self.assertIn('href="/now/" aria-current="page">Now</a>', now)
             for page in [home, now]:
-                self.assertIn('href="/now/">Now</a>', page)
+                self.assertIn('id="main"', page)
+                self.assertIn('tabindex="-1"', page)
+                self.assertIn('aria-label="Primary"', page)
+                self.assertNotIn('aria-pressed', page)
+                self.assertNotIn('target="_blank"', page)
+            self.assertIn('media="(prefers-reduced-motion: reduce)"', home)
             self.assertIn('href="https://pass.aiforswes.com/"', home)
             self.assertIn('href="https://learn.aiforswes.com/"', home)
             self.assertIn('href="https://learn.aiforswes.com/"', now)
@@ -106,6 +113,17 @@ class SiteBuildTests(unittest.TestCase):
             self.assertEqual(home.count('class="article-link lb-tile"'), 6)
             self.assertEqual(home.count('class="article-excerpt"'), 6)
             self.assertIn('href="https://www.aiforswes.com/archive"', home)
+
+
+    def test_extract_first_gif_frame_handles_animated_and_static_gifs(self):
+        header = b'GIF89a\x01\x00\x01\x00\x00\x00\x00'
+        gce = b'\x21\xf9\x04\x00\x0a\x00\x00\x00'
+        frame = b'\x2c\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02\x44\x01\x00'
+        single = header + gce + frame + b'\x3b'
+        animated = header + gce + frame + gce + frame + b'\x3b'
+        self.assertIsNone(build.extract_first_gif_frame(single))
+        extracted = build.extract_first_gif_frame(animated)
+        self.assertEqual(extracted, single)
 
 
 if __name__ == '__main__':

@@ -1,17 +1,17 @@
 {
   "name": "logan-brand",
   "source": "logan-style",
-  "version": "1.5.0",
+  "version": "1.7.0",
   "sha256": {
-    "brand.css": "8e559e67197f70253b72d439e7d4b50f28f6fdfc43ddbbe27a42dd036b8bda91",
+    "brand.css": "03a6f4cd3b6d57abe3905efa061c7139704a8e63eb4791f61cbbd79a2f13402a",
     "fonts.css": "884d39bd2204efe8f580a30e149079ca277bb69638e4b1d1ce80408dc8fc46f5",
-    "controls.js": "c257d09844b79a74bcf17d25a48b992a94683c23ab232e3675e5317b94aba784",
+    "controls.js": "d3658167eeac3c0a391f768ba9a1d5ea4de03671118e6c5407ed2d722058f577",
     "patterns.html": "34212188eb830f15b90f972316e8bd0531971b892d2c86e0fc92b01500faf527",
     "fonts/Sora-SemiBold.ttf": "4e79171a1720d04b72eb68bd7604f85888c31c05bb6b432147d4524e9439af30",
     "fonts/Inter-Regular.ttf": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba",
     "fonts/Inter-Medium.ttf": "8c883f63b2c4157d997319f2c8bc6995ed4357ef371940d31ca159004a4aae63",
     "fonts/Sora-OFL.txt": "1ec9623d38c445eb4dfe5fcc783e0f0ee728cc97ca157ce1f8cb2b3bf9d9b0d9",
     "fonts/Inter-OFL.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
-    "tokens.css": "bcf8099ae7da2b96746597cb8de304edb0695cffeab3b1182f57f0f4aa79a060"
+    "tokens.css": "12ec667b444eaf9572035181d2b0981f2378356ac03cf5fcb0fdd99b3b93ae7b"
   }
 }
