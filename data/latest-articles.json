@@ -51,5 +51,32 @@
     "excerpt": "Reliability and efficiency are software engineering’s bread and butter—Can Jev solve this for AI engineering?",
     "local_image": "/static/article-covers/jev-in-a-nutshell-and-5-ways-you.gif",
     "static_image": "/static/article-covers/jev-in-a-nutshell-and-5-ways-you-static.gif"
+  },
+  {
+    "title": "AI Skills and Job Market, Q3 2026",
+    "link": "https://www.aiforswes.com/p/ai-skills-and-job-market-q3-2026",
+    "date": "2026-09-12",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/6c383ddb-33e1-4b5f-9c48-5c1eecc131b8_1280x720.gif",
+    "excerpt": "An overview of the current state of the engineering market and the AI skills that are in demand",
+    "local_image": "/static/article-covers/ai-skills-and-job-market-q3-2026.gif",
+    "static_image": "/static/article-covers/ai-skills-and-job-market-q3-2026-static.gif"
+  },
+  {
+    "title": "The Future of Agent Impact on Media and Research | AI for Software Engineers 85",
+    "link": "https://www.aiforswes.com/p/the-future-of-agent-impact-on-media",
+    "date": "2026-08-26",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/e0ab6cf2-2629-47a7-b07d-86f256a3d601_1280x720.gif",
+    "excerpt": "And more on how Claude’s watermarking and reinforcement learning work",
+    "local_image": "/static/article-covers/the-future-of-agent-impact-on-media.gif",
+    "static_image": "/static/article-covers/the-future-of-agent-impact-on-media-static.gif"
+  },
+  {
+    "title": "Writing Skills for Long-Running Agents",
+    "link": "https://www.aiforswes.com/p/writing-skills-for-long-running-agents",
+    "date": "2026-08-07",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/1d352317-0aaa-4842-9b69-c34f2c22f4e4_1280x720.gif",
+    "excerpt": "How to get the most out of long-running agentic workflows via skills and context engineering",
+    "local_image": "/static/article-covers/writing-skills-for-long-running-agents.gif",
+    "static_image": "/static/article-covers/writing-skills-for-long-running-agents-static.gif"
   }
 ]

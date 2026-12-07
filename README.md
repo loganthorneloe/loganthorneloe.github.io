@@ -2,7 +2,7 @@
 
 Personal website for https://thorneloe.ai.
 
-The homepage contains work experience, the six latest AI for Software Engineers articles, and projects. AI Jobs and Stockboy use `/jobs/` and `/stockboy/` on `thorneloe.ai`. `/roadmap` redirects to the existing learning site; the newsletter remains at `aiforswes.com`. Unpublished projects are not clickable. Each of the six latest articles displays its cover thumbnail in a two-column grid.
+The homepage contains grouped work experience (`Engineering`, `Research`, `Community`), a four-wide `AI Resources` row, the nine latest AI for Software Engineers articles in a three-column grid, and a `Projects` list below Writing. AI Skill Tracker lives at `skills.aiforswes.com` (`/jobs/` on `thorneloe.ai` redirects there) and Stockboy lives at `/stockboy/`. `/roadmap` redirects to `learn.aiforswes.com`; the newsletter remains at `aiforswes.com`. Each of the nine latest articles displays its cover thumbnail.
 
 `/now/` contains current work, experience, and principles. The shared navigation links directly to the Now page, and `/about/` redirects there. The legacy `projects.html` and `articles.html` URLs redirect to their homepage sections. `CNAME` sets the canonical personal domain to `thorneloe.ai`. Cloudflare permanently redirects `loganthorneloe.com` to its matching new URLs. The former tools domain is retired; the `logan-tools/` directory is an inactive archive.
 
@@ -22,7 +22,7 @@ python3 build.py
 python3 -m unittest discover -s tests
 ```
 
-A normal build refreshes the public newsletter RSS feed, caches six posts in `data/latest-articles.json`, and saves their covers under `static/article-covers/`. If the feed is unavailable, it retains cached articles. Styles and scripts use content hashes to invalidate browser caches. No GitHub API is used.
+A normal build refreshes the public newsletter RSS feed, caches nine posts in `data/latest-articles.json`, and saves their covers under `static/article-covers/`. If the feed is unavailable, it retains cached articles. Styles and scripts use content hashes to invalidate browser caches. No GitHub API is used.
 
 The existing GitHub Actions workflow runs on main pushes and daily at midnight UTC, rebuilds the pages, and commits changed generated pages, article metadata, and the cover images. The workflow uploads only the public site files and deploys them with GitHub Pages Actions.
 
@@ -77,4 +77,4 @@ IRONWAKE is a playable work in progress linked from the homepage at `/ironwake/`
 
 Garmin Watch Faces (`loganthorneloe/garmin-watch`) is a completed project whose homepage tile is temporarily hidden in a comment in `templates/home.html`. The public repository houses Sector and Ember in separate face folders, with source, installable releases, and USB cable-install instructions for both.
 
-AI for Software Engineers, AI Dev Pass, and AI Foundations Roadmap lead the homepage project grid. AI Dev Pass links directly to `https://pass.aiforswes.com/`, and AI Foundations Roadmap links directly to `https://learn.aiforswes.com/`.
+AI for Software Engineers, AI Foundations Roadmap, AI Dev Pass, and AI Skill Tracker appear in the four-wide `AI Resources` row (`https://www.aiforswes.com/`, `https://learn.aiforswes.com/`, `https://pass.aiforswes.com/`, and `https://skills.aiforswes.com/`).

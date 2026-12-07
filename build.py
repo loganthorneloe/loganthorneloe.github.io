@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 FEED_URL = "https://www.aiforswes.com/feed"
 SITE_URL = "https://thorneloe.ai"
-POST_COUNT = 6
+POST_COUNT = 9
 COVERS_DIR = "static/article-covers"
 
 
@@ -273,7 +273,17 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
                                        ("fonts_version", "vendor/logan-brand/fonts.css"),
                                        ("brand_version", "vendor/logan-brand/brand.css"),
                                        ("planet_light_version", "hero-planet-light.png"),
-                                       ("planet_dark_version", "hero-planet-dark.png")]}
+                                       ("planet_dark_version", "hero-planet-dark.png"),
+                                       ("newsletter_light_version", "newsletter-logo-light.svg"),
+                                       ("newsletter_dark_version", "newsletter-logo-dark.svg")]}
+    logos_hash = hashlib.sha256()
+    logos_dir = root / "static/logos"
+    if logos_dir.is_dir():
+        for logo_path in sorted(logos_dir.iterdir()):
+            if logo_path.is_file():
+                logos_hash.update(logo_path.name.encode())
+                logos_hash.update(logo_path.read_bytes())
+    versions["logos_version"] = logos_hash.hexdigest()[:12]
     icons_hash = hashlib.sha256()
     icons_dir = root / "static/project-icons"
     if icons_dir.is_dir():
