@@ -1,5 +1,14 @@
 [
   {
+    "title": "Clarifying Software Factories",
+    "link": "https://www.aiforswes.com/p/clarifying-software-factories",
+    "date": "2026-12-08",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/cbcb48a8-5799-43c3-9ffa-64bdd90784e2_1280x720.gif",
+    "excerpt": "How software factories prevent AI slop",
+    "local_image": "/static/article-covers/clarifying-software-factories.gif",
+    "static_image": "/static/article-covers/clarifying-software-factories-static.gif"
+  },
+  {
     "title": "Intent Debt and the Future of Work",
     "link": "https://www.aiforswes.com/p/intent-debt-and-the-future-of-work",
     "date": "2026-12-04",
@@ -69,14 +78,5 @@
     "excerpt": "And more on how Claude’s watermarking and reinforcement learning work",
     "local_image": "/static/article-covers/the-future-of-agent-impact-on-media.gif",
     "static_image": "/static/article-covers/the-future-of-agent-impact-on-media-static.gif"
-  },
-  {
-    "title": "Writing Skills for Long-Running Agents",
-    "link": "https://www.aiforswes.com/p/writing-skills-for-long-running-agents",
-    "date": "2026-08-07",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/1d352317-0aaa-4842-9b69-c34f2c22f4e4_1280x720.gif",
-    "excerpt": "How to get the most out of long-running agentic workflows via skills and context engineering",
-    "local_image": "/static/article-covers/writing-skills-for-long-running-agents.gif",
-    "static_image": "/static/article-covers/writing-skills-for-long-running-agents-static.gif"
   }
 ]
