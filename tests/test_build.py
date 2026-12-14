@@ -23,19 +23,19 @@ class SiteBuildTests(unittest.TestCase):
         posts = build.parse_posts(xml)
         self.assertEqual([p['title'] for p in posts], ['AI & systems', 'Article'])
 
-    def test_all_nine_articles_have_images_and_titles_are_escaped(self):
+    def test_all_five_articles_have_images_and_titles_are_escaped(self):
         post = {'title': '<script> & title', 'link': 'https://www.aiforswes.com/p/a',
                 'date': '2026-10-12', 'image_url': 'https://example.com/cover.gif',
                 'excerpt': '<b>Opening</b> & summary'}
-        rendered = build.render_articles([post] * 9)
-        self.assertEqual(rendered.count('<img '), 9)
-        self.assertEqual(rendered.count('class="article-link lb-tile"'), 9)
-        self.assertEqual(rendered.count('class="article-excerpt"'), 9)
+        rendered = build.render_articles([post] * 5)
+        self.assertEqual(rendered.count('<img '), 5)
+        self.assertEqual(rendered.count('class="article-link lb-media-item"'), 5)
+        self.assertEqual(rendered.count('class="article-excerpt lb-media-desc"'), 5)
         self.assertNotIn('<script>', rendered)
         self.assertIn('&lt;script&gt; &amp; title', rendered)
         self.assertIn('&lt;b&gt;Opening&lt;/b&gt; &amp; summary', rendered)
 
-    def test_load_posts_caches_all_nine_covers_and_prunes_stale_files(self):
+    def test_load_posts_caches_all_five_covers_and_prunes_stale_files(self):
         items = []
         for idx in range(1, 11):
             items.append(
@@ -59,7 +59,7 @@ class SiteBuildTests(unittest.TestCase):
             stale.write_bytes(b'old')
             with patch.object(build, 'fetch', side_effect=fake_fetch):
                 posts = build.load_posts(root)
-            self.assertEqual(len(posts), 9)
+            self.assertEqual(len(posts), 5)
             self.assertFalse(stale.exists())
             for post in posts:
                 self.assertTrue(post['local_image'].startswith('/static/article-covers/'))
@@ -109,7 +109,7 @@ class SiteBuildTests(unittest.TestCase):
             self.assertLess(home.index('id="experience"'), home.index('id="resources"'))
             self.assertLess(home.index('id="resources"'), home.index('id="writing"'))
             self.assertLess(home.index('id="writing"'), home.index('id="projects"'))
-            self.assertIn('class="experience-stack-wrap"', home)
+            self.assertIn('class="experience-groups"', home)
             self.assertNotIn('experience-tags', home)
             self.assertNotIn('experience-period', home)
             self.assertIn('ATX on X', home)
@@ -117,9 +117,9 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('AI Skill Tracker', home)
             self.assertNotIn('experience-host', home)
             self.assertIn('href="/#projects"', now)
-            self.assertEqual(home.count('class="article-image"'), 9)
-            self.assertEqual(home.count('class="article-link lb-tile"'), 9)
-            self.assertEqual(home.count('class="article-excerpt"'), 9)
+            self.assertEqual(home.count('class="article-image lb-media-cover"'), 5)
+            self.assertEqual(home.count('class="article-link lb-media-item"'), 5)
+            self.assertEqual(home.count('class="article-excerpt lb-media-desc"'), 5)
             self.assertIn('href="https://www.aiforswes.com/archive"', home)
 
 

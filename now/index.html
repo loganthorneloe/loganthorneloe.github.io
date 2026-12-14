@@ -14,10 +14,10 @@
 <meta name="twitter:description" content="What Logan Thorneloe is working on, his experience, and what he believes.">
 <meta name="theme-color" content="#f5f4f0">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/vendor/logan-brand/tokens.css?v=12ec667b444e">
+<link rel="stylesheet" href="/static/vendor/logan-brand/tokens.css?v=e1a6c3f9840f">
 <link rel="stylesheet" href="/static/vendor/logan-brand/fonts.css?v=884d39bd2204">
-<link rel="stylesheet" href="/static/vendor/logan-brand/brand.css?v=03a6f4cd3b6d">
-<link rel="stylesheet" href="/static/styles.css?v=f47645e7bf68">
+<link rel="stylesheet" href="/static/vendor/logan-brand/brand.css?v=aaea59f138a9">
+<link rel="stylesheet" href="/static/styles.css?v=ab7948b01364">
 <script>try{var t=localStorage.getItem('logan-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <script src="/static/app.js?v=4a55da0129b7" defer></script>
 </head>
@@ -25,52 +25,59 @@
 <a class="lb-skip" href="#main">Skip to content</a>
 <div class="lb-shell">
 <header class="header lb-header">
-<a href="/#top" class="wordmark lb-wordmark">Logan Thorneloe<span class="lb-period">.</span></a>
-<button class="menu-toggle lb-menu-toggle lb-icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><nav class="lb-nav" id="primary-nav" aria-label="Primary"><a class="lb-nav-link" href="/#writing">Writing</a><a class="lb-nav-link" href="/#projects">Projects</a><a class="lb-nav-link" href="https://aiforswes.com">Newsletter</a><a class="lb-nav-link" href="/now/" aria-current="page">Now</a><a class="lb-nav-link" href="mailto:logan@thorneloe.ai">Get in touch</a></nav>
+<a href="/#top" class="wordmark lb-wordmark"><img class="lb-img-light" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="22" height="22"><img class="lb-img-dark" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="22" height="22"><span>Logan Thorneloe</span></a>
+<button class="menu-toggle lb-menu-toggle lb-icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><svg class="lb-theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+<nav class="lb-nav" id="primary-nav" aria-label="Primary"><a class="lb-nav-link" href="/#writing">Writing</a><a class="lb-nav-link" href="/#projects">Projects</a><a class="lb-nav-link" href="https://aiforswes.com">Newsletter</a><a class="lb-nav-link" href="/now/" aria-current="page">Now</a><a class="lb-nav-link" href="mailto:logan@thorneloe.ai">Get in touch</a></nav>
 <button class="theme lb-icon-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
 <svg class="lb-theme-icon lb-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.7 8.7 0 0 1 8.5 3.8 8.8 8.8 0 1 0 20.2 15.5Z"/></svg>
 <svg class="lb-theme-icon lb-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
 </button>
 </header>
 <main id="main" class="about-page lb-prose" tabindex="-1">
-<section class="now-section" aria-labelledby="now">
-<h1 class="page-title" id="now">Now<span class="lb-period">.</span></h1>
-<ol class="about-content lb-list" role="list">
-<li class="about-item"><p>Developing an MLE agent with Google DeepMind.</p></li>
-<li class="about-item"><p>Building an ML research context engine to discover high-impact research directions.</p></li>
-<li class="about-item"><p>Building developer tooling to streamline ML and research workflows.</p></li>
-<li class="about-item"><p>Writing <a class="lb-link" href="https://aiforswes.com">AI for Software Engineers</a>.</p></li>
-<li class="about-item"><p>Working on <a class="lb-link" href="/#projects">projects</a>.</p></li>
-</ol>
+<section class="lb-section" aria-labelledby="now">
+<h1 id="now">Now</h1>
+<ul class="lb-list" role="list">
+<li><p>Developing an MLE agent with Google DeepMind.</p></li>
+<li><p>Building an ML research context engine to discover high-impact research directions.</p></li>
+<li><p>Building developer tooling to streamline ML and research workflows.</p></li>
+<li><p>Writing <a class="lb-link hero-newsletter-link" href="https://aiforswes.com"><img class="lb-img-light hero-duck" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="18" height="18"><img class="lb-img-dark hero-duck" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="18" height="18"><span>AI for Software Engineers</span></a>.</p></li>
+<li><p>Working on <a class="lb-link" href="/#projects">projects</a>.</p></li>
+</ul>
 </section>
-<section class="about-section" aria-labelledby="about">
-<h2 class="page-title" id="about">About<span class="lb-period">.</span></h2>
-<section class="about-subsection" aria-labelledby="history-title">
-<h3 class="about-subsection-title" id="history-title">What I’ve done</h3>
-<ol class="about-content lb-list" role="list">
-<li class="about-item"><p>Created developer tools to improve the bulk inference user experience for Gemini in Ads.</p></li>
-<li class="about-item"><p>Built analysis tooling to understand the Google Ads ML platform user experience and improve ML developer velocity.</p></li>
-<li class="about-item"><p>Created <a class="lb-link" href="https://learn.aiforswes.com/">a foundational guide to AI</a> for Software Engineers.</p></li>
-<li class="about-item"><p>Built an asset management service for Microsoft Azure ML pipelines to enable compute and ML asset sharing across users.</p></li>
-<li class="about-item"><p>Developed open-source hardware monitoring systems in Rust for Microsoft Azure cloud infrastructure security.</p></li>
-<li class="about-item"><p>Applied convolutional neural networks to MRI to reduce the data necessary for automated image segmentation.</p></li>
-<li class="about-item"><p>Used sodium MRI to measure muscle function.</p></li>
-</ol>
+
+<section class="lb-section" aria-labelledby="about">
+<h2 id="about">About</h2>
+<div class="experience-groups">
+<section class="experience-group" aria-labelledby="history-title">
+<h3 class="experience-dir-name" id="history-title">What I’ve done</h3>
+<ul class="lb-list lb-tier" role="list">
+<li><p>Created developer tools to improve the bulk inference user experience for Gemini in Ads.</p></li>
+<li><p>Built analysis tooling to understand the Google Ads ML platform user experience and improve ML developer velocity.</p></li>
+<li><p>Created <a class="lb-link" href="https://learn.aiforswes.com/">a foundational guide to AI</a> for Software Engineers.</p></li>
+<li><p>Built an asset management service for Microsoft Azure ML pipelines to enable compute and ML asset sharing across users.</p></li>
+<li><p>Developed open-source hardware monitoring systems in Rust for Microsoft Azure cloud infrastructure security.</p></li>
+<li><p>Applied convolutional neural networks to MRI to reduce the data necessary for automated image segmentation.</p></li>
+<li><p>Used sodium MRI to measure muscle function.</p></li>
+</ul>
 </section>
-<section class="about-subsection" aria-labelledby="values-title">
-<h3 class="about-subsection-title" id="values-title">What I believe</h3>
-<ol class="about-content lb-list" role="list">
-<li class="about-item"><p><strong>Pragmatic optimism.</strong> Believe things can get better, be honest about what's hard, and do the work to make progress.</p></li>
-<li class="about-item"><p><strong>Software and technology are user problems.</strong> Software designed around the user experience succeeds. Anything else is an uphill battle. This is even more important when building machine learning systems.</p></li>
-<li class="about-item"><p><strong>You can just do things, but don't do too much.</strong> It's better to take a step back and ensure you're headed in the right direction.</p></li>
-<li class="about-item"><p><strong>Always be yourself.</strong> In work, life, and relationships, everything tends to work out better when you do. Also, everything's more fun with a bit of whimsy.</p></li>
-<li class="about-item"><p><strong>Ask for help.</strong> The best way to get better at something is to learn from others. Most people will be willing to help.</p></li>
-</ol>
+<section class="experience-group" aria-labelledby="values-title">
+<h3 class="experience-dir-name" id="values-title">What I believe</h3>
+<ul class="lb-list lb-tier" role="list">
+<li><p><strong>Pragmatic optimism.</strong> Believe things can get better, be honest about what's hard, and do the work to make progress.</p></li>
+<li><p><strong>Software and technology are user problems.</strong> Software designed around the user experience succeeds. Anything else is an uphill battle. This is even more important when building machine learning systems.</p></li>
+<li><p><strong>You can just do things, but don't do too much.</strong> It's better to take a step back and ensure you're headed in the right direction.</p></li>
+<li><p><strong>Always be yourself.</strong> In work, life, and relationships, everything tends to work out better when you do. Also, everything's more fun with a bit of whimsy.</p></li>
+<li><p><strong>Ask for help.</strong> The best way to get better at something is to learn from others. Most people will be willing to help.</p></li>
+</ul>
 </section>
+</div>
 </section>
 </main>
 
 
-<footer><div><a class="footer-name lb-wordmark" href="/#top">Logan Thorneloe<span class="lb-period">.</span></a></div><nav class="social-links" aria-label="Social links"><a class="lb-link" href="https://github.com/loganthorneloe">GitHub</a><a class="lb-link" href="https://x.com/loganthorneloe">X</a><a class="lb-link" href="https://aiforswes.com">Substack</a><a class="lb-link" href="mailto:logan@thorneloe.ai">Email</a></nav></footer>
+<footer class="lb-footer">
+<a class="footer-name lb-wordmark" href="/#top"><img class="lb-img-light" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="19" height="19"><img class="lb-img-dark" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="19" height="19"><span>Logan Thorneloe</span></a>
+<nav class="social-links" aria-label="Social links"><a class="lb-link" href="https://github.com/loganthorneloe">GitHub</a><a class="lb-link" href="https://x.com/loganthorneloe">X</a><a class="lb-link" href="https://aiforswes.com">Substack</a><a class="lb-link" href="mailto:logan@thorneloe.ai">Email</a></nav>
+</footer>
 </div>
 </body></html>

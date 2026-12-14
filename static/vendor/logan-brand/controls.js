@@ -1,4 +1,4 @@
-/* Optional vanilla controls. Framework apps should own this state themselves. */
+/* Optional vanilla controls for theme toggle and mobile navigation. */
 (() => {
   const root = document.documentElement;
   const storageKey = 'logan-brand-theme';
@@ -22,6 +22,7 @@
       syncLabels();
     }));
     syncLabels();
+
     document.querySelectorAll('[data-lb-menu-toggle]').forEach(button => {
       const header = button.closest('.lb-header');
       const nav = document.getElementById(button.getAttribute('aria-controls'));

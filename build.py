@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 FEED_URL = "https://www.aiforswes.com/feed"
 SITE_URL = "https://thorneloe.ai"
-POST_COUNT = 9
+POST_COUNT = 5
 COVERS_DIR = "static/article-covers"
 
 
@@ -244,7 +244,7 @@ def render_articles(posts, root=None):
         if not static_source and root is not None:
             static_source = ensure_static_cover(root, post.get("local_image"))
         if source:
-            img_tag = (f'<img class="article-image" src="{html.escape(source, quote=True)}" '
+            img_tag = (f'<img class="article-image lb-media-cover" src="{html.escape(source, quote=True)}" '
                        'alt="" loading="lazy" decoding="async" width="1280" height="720">')
             if static_source:
                 image = (f'<picture><source srcset="{html.escape(static_source, quote=True)}" '
@@ -252,11 +252,14 @@ def render_articles(posts, root=None):
             else:
                 image = img_tag
         excerpt = post.get("excerpt", "").strip()
-        excerpt_html = f'<p class="article-excerpt">{html.escape(excerpt)}</p>' if excerpt else ""
+        excerpt_html = f'<p class="article-excerpt lb-media-desc">{html.escape(excerpt)}</p>' if excerpt else ""
         cards.append(
-            f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}">'
-            f'{image}<div class="article-copy"><time datetime="{date.isoformat()}">'
-            f'{date:%b} {date.day}, {date.year}</time><h3>{html.escape(post["title"])}</h3>'
+            f'<li><a class="article-link lb-media-item" href="{html.escape(post["link"], quote=True)}">'
+            f'{image}<div class="lb-media-body">'
+            f'<span class="lb-media-meta"><span class="lb-px" aria-hidden="true"></span>'
+            f'<time class="lb-meta" datetime="{date.isoformat()}">'
+            f'{date:%b} {date.day}, {date.year}</time></span>'
+            f'<h3 class="lb-media-title">{html.escape(post["title"])}</h3>'
             f'{excerpt_html}</div></a></li>'
         )
     return "\n".join(cards)
