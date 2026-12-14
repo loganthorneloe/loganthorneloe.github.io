@@ -151,10 +151,10 @@
   text-decoration-color: var(--lb-blue);
 }
 
-/* Header — plain unboxed strip on the flat canvas */
+/* Header — plain unboxed single-row strip on the flat canvas */
 .lb-header {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--lb-space-4) var(--lb-space-6);
@@ -167,6 +167,7 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  white-space: nowrap;
   color: var(--lb-ink);
   font: 600 1.125rem/1.2 var(--lb-font-heading);
   letter-spacing: -0.04em;
@@ -177,10 +178,12 @@
 
 .lb-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: var(--lb-space-2) var(--lb-space-5);
   margin-inline-start: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .lb-nav-link {
   display: inline-flex;
@@ -191,6 +194,7 @@
   font-size: var(--lb-text-control);
   font-weight: 400;
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--lb-duration);
 }
 .lb-nav-link::before {
@@ -489,22 +493,81 @@ a.lb-media-item:is(:hover, :focus-visible) .lb-media-cover { border-color: var(-
 }
 .lb-skip:focus { top: 12px; }
 
+/* Collapsed single-row header — hamburger + theme toggle on right before nav ever wraps */
+.lb-header[data-lb-enhanced][data-lb-collapsed] {
+  gap: var(--lb-space-2);
+}
+.lb-header[data-lb-enhanced][data-lb-collapsed] .lb-menu-toggle {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+.lb-header[data-lb-enhanced][data-lb-collapsed] .lb-nav {
+  display: none;
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 20;
+  margin: var(--lb-space-2) 0 0;
+  padding: var(--lb-space-2) var(--lb-space-4);
+  background: var(--lb-canvas);
+  border: 1px solid var(--lb-border);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.lb-header[data-lb-enhanced][data-lb-collapsed] .lb-nav-link {
+  width: 100%;
+  padding: var(--lb-space-3) 0;
+  border-bottom: 1px solid var(--lb-border-soft);
+  font-size: var(--lb-text-body);
+}
+.lb-header[data-lb-enhanced][data-lb-collapsed] .lb-nav-link:last-child {
+  border-bottom: 0;
+}
+.lb-header[data-lb-enhanced][data-lb-collapsed][data-menu-open] .lb-nav {
+  display: flex;
+}
+
 @media (max-width: 650px) {
   .lb-header { padding-block-start: var(--lb-space-6); margin-block-end: var(--lb-space-12); }
-  .lb-nav { order: 3; flex-basis: 100%; margin: var(--lb-space-3) 0 0; display: grid; gap: 0; border-top: 1px solid var(--lb-border); }
-  .lb-nav-link { padding: var(--lb-space-3) 0; border-bottom: 1px solid var(--lb-border-soft); font-size: var(--lb-text-body); }
+  .lb-header:not([data-lb-enhanced]) { flex-wrap: wrap; }
+  .lb-header:not([data-lb-enhanced]) .lb-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin: var(--lb-space-3) 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-top: 1px solid var(--lb-border);
+  }
+  .lb-header:not([data-lb-enhanced]) .lb-nav-link {
+    padding: var(--lb-space-3) 0;
+    border-bottom: 1px solid var(--lb-border-soft);
+    font-size: var(--lb-text-body);
+  }
+  .lb-header[data-lb-enhanced] { gap: var(--lb-space-2); }
   .lb-header[data-lb-enhanced] .lb-menu-toggle { display: inline-flex; margin-inline-start: auto; }
   .lb-header[data-lb-enhanced] .lb-nav {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
-    z-index: 10;
-    margin-top: var(--lb-space-2);
+    z-index: 20;
+    margin: var(--lb-space-2) 0 0;
     padding: var(--lb-space-2) var(--lb-space-4);
     background: var(--lb-canvas);
     border: 1px solid var(--lb-border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
-  .lb-header[data-lb-enhanced][data-menu-open] .lb-nav { display: grid; }
+  .lb-header[data-lb-enhanced] .lb-nav-link {
+    width: 100%;
+    padding: var(--lb-space-3) 0;
+    border-bottom: 1px solid var(--lb-border-soft);
+    font-size: var(--lb-text-body);
+  }
+  .lb-header[data-lb-enhanced] .lb-nav-link:last-child { border-bottom: 0; }
+  .lb-header[data-lb-enhanced][data-menu-open] .lb-nav { display: flex; }
   .lb-grid { grid-template-columns: minmax(0, 1fr); gap: var(--lb-space-6); }
   .lb-media-item { grid-template-columns: minmax(0, 1fr); gap: var(--lb-space-3); }
   .lb-row { grid-template-columns: 10px minmax(0, 1fr); }
