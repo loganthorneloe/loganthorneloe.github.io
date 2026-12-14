@@ -349,8 +349,15 @@ button.lb-tile { width: 100%; text-align: left; cursor: pointer; border-inline: 
   text-decoration: none;
   color: var(--lb-ink);
 }
-.lb-media-cover {
+.lb-media-item > picture {
+  display: block;
   width: 100%;
+  min-width: 0;
+}
+.lb-media-cover {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   image-rendering: pixelated;
