@@ -255,7 +255,9 @@ strong.experience-name {
   overflow: hidden;
 }
 .article-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); background: #101527; }
-.writing-actions { margin-top: var(--lb-space-5); }
+.writing-actions { margin-top: var(--lb-space-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--lb-space-4); }
+.writing-subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lb-space-2); }
+.writing-subscribe .lb-input { width: min(260px, 100%); }
 
 .other-projects-section { margin-top: 72px; scroll-margin-top: 28px; }
 .other-projects-section > h2 { margin-bottom: 28px; }

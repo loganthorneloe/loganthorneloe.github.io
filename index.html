@@ -5,12 +5,19 @@
 <title>Logan Thorneloe — Work, writing &amp; projects</title>
 <link rel="canonical" href="https://thorneloe.ai/">
 <meta name="description" content="I build AI systems, write AI for Software Engineers, and build other projects on the side.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logan Thorneloe — Work, writing &amp; projects">
+<meta property="og:description" content="I build AI systems, write AI for Software Engineers, and build other projects on the side.">
+<meta property="og:url" content="https://thorneloe.ai/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Logan Thorneloe — Work, writing &amp; projects">
+<meta name="twitter:description" content="I build AI systems, write AI for Software Engineers, and build other projects on the side.">
 <meta name="theme-color" content="#f5f4f0">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/vendor/logan-brand/tokens.css?v=12ec667b444e">
 <link rel="stylesheet" href="/static/vendor/logan-brand/fonts.css?v=884d39bd2204">
 <link rel="stylesheet" href="/static/vendor/logan-brand/brand.css?v=03a6f4cd3b6d">
-<link rel="stylesheet" href="/static/styles.css?v=4de0a822cb11">
+<link rel="stylesheet" href="/static/styles.css?v=f47645e7bf68">
 <script>try{var t=localStorage.getItem('logan-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <script src="/static/app.js?v=4a55da0129b7" defer></script>
 </head>
@@ -90,7 +97,7 @@
 <ul class="experience-dir-items" role="list">
 <li class="experience-item">
 <img class="experience-logo experience-logo-light" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="20" height="20"><img class="experience-logo experience-logo-dark" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="20" height="20">
-<p class="experience-prose"><a class="lb-link experience-name" href="https://www.aiforswes.com/">AI for Software Engineers</a><span class="experience-sep" aria-hidden="true">—</span>A newsletter that explains what developers should know about AI.</p>
+<p class="experience-prose"><a class="lb-link experience-name" href="https://www.aiforswes.com/">AI for Software Engineers</a><span class="experience-sep" aria-hidden="true">—</span>Helping engineers build AI intuition.</p>
 <span class="experience-year">2023 – Present</span>
 </li>
 <li class="experience-item" data-tool="atx-list">
@@ -111,7 +118,7 @@
 <li>
 <a class="resource-tile lb-tile" href="https://www.aiforswes.com/">
 <span class="resource-head"><img class="experience-logo experience-logo-light" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="20" height="20"><img class="experience-logo experience-logo-dark" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="20" height="20"><span class="resource-name">AI for Software Engineers</span></span>
-<p class="resource-desc">A newsletter that explains what developers should know about AI.</p>
+<p class="resource-desc">Helping engineers build AI intuition.</p>
 </a>
 </li>
 <li data-tool="roadmap">
@@ -151,6 +158,14 @@
 </ul>
 <div class="writing-actions">
 <a class="lb-button" href="https://www.aiforswes.com/archive">More writing</a>
+<form class="writing-subscribe" action="https://www.aiforswes.com/api/v1/free?nojs=true" method="post">
+<input type="hidden" name="source" value="embed">
+<input type="hidden" name="current_url" value="https://thorneloe.ai/">
+<input type="hidden" name="first_url" value="https://thorneloe.ai/">
+<label class="lb-sr-only" for="newsletter-email">Email address</label>
+<input id="newsletter-email" class="lb-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+<button class="lb-button" type="submit">Subscribe</button>
+</form>
 </div>
 </section>
 <section class="other-projects-section" id="projects" aria-labelledby="projects-title">
