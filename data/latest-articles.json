@@ -25,58 +25,5 @@
     "excerpt": "Introducing the AI Dev Pass, a way to share perks from sponsors with you",
     "local_image": "/static/article-covers/a-new-benefit-for-ai-for-software.gif",
     "static_image": "/static/article-covers/a-new-benefit-for-ai-for-software-static.gif"
-  },
-  {
-    "title": "What to Do When Benchmarks Fail",
-    "link": "https://www.aiforswes.com/p/what-to-do-when-benchmarks-fail",
-    "date": "2026-11-25",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/88582229-8f19-46dc-8301-8d273cf990b6_1280x720.gif",
-    "excerpt": "Why you don’t agree with benchmark scores, where agent benchmarks fall short, and how to measure the real user experience",
-    "local_image": "/static/article-covers/what-to-do-when-benchmarks-fail.gif",
-    "static_image": "/static/article-covers/what-to-do-when-benchmarks-fail-static.gif"
-  },
-  {
-    "title": "Education Is AI’s Biggest Opportunity",
-    "link": "https://www.aiforswes.com/p/education-is-ais-biggest-opportunity",
-    "date": "2026-10-31",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/aa4699cd-d381-4a77-9a4e-51628ca8ec57_1280x720.gif",
-    "excerpt": "What effective learning demands and why AI has a great opportunity to deliver it",
-    "local_image": "/static/article-covers/education-is-ais-biggest-opportunity.gif",
-    "static_image": "/static/article-covers/education-is-ais-biggest-opportunity-static.gif"
-  },
-  {
-    "title": "My Skill for More Productive Deep Research",
-    "link": "https://www.aiforswes.com/p/my-skill-for-more-productive-deep",
-    "date": "2026-10-27",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/01726f41-4d8e-4515-8741-f8820db38ae0_1280x720.png",
-    "excerpt": "A lesson in learning, summarization, and explaining via LLMs",
-    "local_image": "/static/article-covers/my-skill-for-more-productive-deep.png"
-  },
-  {
-    "title": "Jev in a Nutshell & 5 Ways You Could Be Using It Right Now",
-    "link": "https://www.aiforswes.com/p/jev-in-a-nutshell-and-5-ways-you",
-    "date": "2026-09-25",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/d68d0ad3-616b-431d-a95a-94eb909ee0ba_1280x720.gif",
-    "excerpt": "Reliability and efficiency are software engineering’s bread and butter—Can Jev solve this for AI engineering?",
-    "local_image": "/static/article-covers/jev-in-a-nutshell-and-5-ways-you.gif",
-    "static_image": "/static/article-covers/jev-in-a-nutshell-and-5-ways-you-static.gif"
-  },
-  {
-    "title": "AI Skills and Job Market, Q3 2026",
-    "link": "https://www.aiforswes.com/p/ai-skills-and-job-market-q3-2026",
-    "date": "2026-09-12",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/6c383ddb-33e1-4b5f-9c48-5c1eecc131b8_1280x720.gif",
-    "excerpt": "An overview of the current state of the engineering market and the AI skills that are in demand",
-    "local_image": "/static/article-covers/ai-skills-and-job-market-q3-2026.gif",
-    "static_image": "/static/article-covers/ai-skills-and-job-market-q3-2026-static.gif"
-  },
-  {
-    "title": "The Future of Agent Impact on Media and Research | AI for Software Engineers 85",
-    "link": "https://www.aiforswes.com/p/the-future-of-agent-impact-on-media",
-    "date": "2026-08-26",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/e0ab6cf2-2629-47a7-b07d-86f256a3d601_1280x720.gif",
-    "excerpt": "And more on how Claude’s watermarking and reinforcement learning work",
-    "local_image": "/static/article-covers/the-future-of-agent-impact-on-media.gif",
-    "static_image": "/static/article-covers/the-future-of-agent-impact-on-media-static.gif"
   }
 ]
