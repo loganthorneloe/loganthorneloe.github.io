@@ -23,21 +23,21 @@ class SiteBuildTests(unittest.TestCase):
         posts = build.parse_posts(xml)
         self.assertEqual([p['title'] for p in posts], ['AI & systems', 'Article'])
 
-    def test_all_nine_articles_have_images_and_titles_are_escaped(self):
+    def test_three_articles_have_images_and_titles_are_escaped(self):
         post = {'title': '<script> & title', 'link': 'https://www.aiforswes.com/p/a',
                 'date': '2026-10-12', 'image_url': 'https://example.com/cover.gif',
                 'excerpt': '<b>Opening</b> & summary'}
-        rendered = build.render_articles([post] * 9)
-        self.assertEqual(rendered.count('<img '), 9)
-        self.assertEqual(rendered.count('class="article-link lb-tile"'), 9)
-        self.assertEqual(rendered.count('class="article-excerpt"'), 9)
+        rendered = build.render_articles([post] * 5)
+        self.assertEqual(rendered.count('<img '), 3)
+        self.assertEqual(rendered.count('class="afse-article-link"'), 3)
+        self.assertEqual(rendered.count('class="article-excerpt"'), 3)
         self.assertNotIn('<script>', rendered)
         self.assertIn('&lt;script&gt; &amp; title', rendered)
         self.assertIn('&lt;b&gt;Opening&lt;/b&gt; &amp; summary', rendered)
 
-    def test_load_posts_caches_all_nine_covers_and_prunes_stale_files(self):
+    def test_load_posts_caches_three_covers_and_prunes_stale_files(self):
         items = []
-        for idx in range(1, 11):
+        for idx in range(1, 6):
             items.append(
                 f'<item><title>Post {idx}</title>'
                 f'<link>https://www.aiforswes.com/p/post-{idx}</link>'
@@ -59,7 +59,7 @@ class SiteBuildTests(unittest.TestCase):
             stale.write_bytes(b'old')
             with patch.object(build, 'fetch', side_effect=fake_fetch):
                 posts = build.load_posts(root)
-            self.assertEqual(len(posts), 9)
+            self.assertEqual(len(posts), 3)
             self.assertFalse(stale.exists())
             for post in posts:
                 self.assertTrue(post['local_image'].startswith('/static/article-covers/'))
@@ -90,6 +90,8 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('content="0;url=/now/"', about)
             self.assertIn('href="/now/">Now</a>', home)
             self.assertIn('href="/now/" aria-current="page">Now</a>', now)
+            self.assertNotIn('href="/">Home</a>', home)
+            self.assertIn('href="/">Home</a>', now)
             for page in [home, now]:
                 self.assertIn('id="main"', page)
                 self.assertIn('tabindex="-1"', page)
@@ -106,22 +108,19 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('href="https://thorneloe.ai/amazon-packer/"', home)
             self.assertIn('href="/ironwake/"', home)
             self.assertIn('href="https://x.com/i/lists/2129243696566575528"', home)
-            self.assertLess(home.index('id="experience"'), home.index('id="resources"'))
-            self.assertLess(home.index('id="resources"'), home.index('id="writing"'))
-            self.assertLess(home.index('id="writing"'), home.index('id="projects"'))
-            self.assertIn('class="experience-stack-wrap"', home)
-            self.assertNotIn('experience-tags', home)
-            self.assertNotIn('experience-period', home)
+            self.assertLess(home.index('id="writing"'), home.index('id="resources"'))
+            self.assertLess(home.index('id="resources"'), home.index('id="experience"'))
+            self.assertLess(home.index('id="experience"'), home.index('id="projects"'))
+            self.assertIn('class="afse-bento"', home)
+            self.assertIn('A newsletter and resources to help you build AI intuition.', home)
             self.assertIn('ATX on X', home)
             self.assertIn('Lime Connect Network', home)
             self.assertIn('AI Skill Tracker', home)
-            self.assertNotIn('experience-host', home)
             self.assertIn('href="/#projects"', now)
-            self.assertEqual(home.count('class="article-image"'), 9)
-            self.assertEqual(home.count('class="article-link lb-tile"'), 9)
-            self.assertEqual(home.count('class="article-excerpt"'), 9)
+            self.assertEqual(home.count('class="article-image"'), 3)
+            self.assertEqual(home.count('class="afse-article-link"'), 3)
+            self.assertEqual(home.count('class="article-excerpt"'), 3)
             self.assertIn('href="https://www.aiforswes.com/archive"', home)
-
 
     def test_extract_first_gif_frame_handles_animated_and_static_gifs(self):
         header = b'GIF89a\x01\x00\x01\x00\x00\x00\x00'

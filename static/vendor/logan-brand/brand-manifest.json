@@ -1,9 +1,9 @@
 {
   "name": "logan-brand",
   "source": "logan-style",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "sha256": {
-    "brand.css": "03a6f4cd3b6d57abe3905efa061c7139704a8e63eb4791f61cbbd79a2f13402a",
+    "brand.css": "f40c95a96214a34e26476eb9701d446ee7e116b606f59238d934d2d46447194e",
     "fonts.css": "884d39bd2204efe8f580a30e149079ca277bb69638e4b1d1ce80408dc8fc46f5",
     "controls.js": "d3658167eeac3c0a391f768ba9a1d5ea4de03671118e6c5407ed2d722058f577",
     "patterns.html": "34212188eb830f15b90f972316e8bd0531971b892d2c86e0fc92b01500faf527",
@@ -12,6 +12,6 @@
     "fonts/Inter-Medium.ttf": "8c883f63b2c4157d997319f2c8bc6995ed4357ef371940d31ca159004a4aae63",
     "fonts/Sora-OFL.txt": "1ec9623d38c445eb4dfe5fcc783e0f0ee728cc97ca157ce1f8cb2b3bf9d9b0d9",
     "fonts/Inter-OFL.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
-    "tokens.css": "12ec667b444eaf9572035181d2b0981f2378356ac03cf5fcb0fdd99b3b93ae7b"
+    "tokens.css": "014cb7214da13ebf8fbcc3e08a50c151469baec1c594fab51f70aa2c4eb7f7ab"
   }
 }

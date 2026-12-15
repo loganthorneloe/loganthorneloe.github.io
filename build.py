@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 FEED_URL = "https://www.aiforswes.com/feed"
 SITE_URL = "https://thorneloe.ai"
-POST_COUNT = 9
+POST_COUNT = 3
 COVERS_DIR = "static/article-covers"
 
 
@@ -254,8 +254,8 @@ def render_articles(posts, root=None):
         excerpt = post.get("excerpt", "").strip()
         excerpt_html = f'<p class="article-excerpt">{html.escape(excerpt)}</p>' if excerpt else ""
         cards.append(
-            f'<li><a class="article-link lb-tile" href="{html.escape(post["link"], quote=True)}">'
-            f'{image}<div class="article-copy"><time datetime="{date.isoformat()}">'
+            f'<li><a class="afse-article-link" href="{html.escape(post["link"], quote=True)}">'
+            f'{image}<div class="afse-article-copy"><time datetime="{date.isoformat()}">'
             f'{date:%b} {date.day}, {date.year}</time><h3>{html.escape(post["title"])}</h3>'
             f'{excerpt_html}</div></a></li>'
         )
@@ -301,6 +301,7 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
         content = (root / "templates" / template).read_text().replace("{{ articles }}", render_articles(posts, root=root))
         values = {"title": html.escape(title), "description": html.escape(description, quote=True),
                   "canonical": SITE_URL + route,
+                  "nav_home_link": '<a class="lb-nav-link" data-nav-dot href="/">Home</a>' if route == "/now/" else "",
                   "nav_now_current": ' aria-current="page"' if route == "/now/" else "",
                   **versions}
         page = base.replace("{{ content }}", content)
