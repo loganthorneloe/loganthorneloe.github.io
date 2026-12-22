@@ -38,38 +38,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .wordmark { white-space: nowrap; }
 .menu-toggle svg { width: 21px; height: 21px; }
 
-/* Bouncy red square actor (hidden when JS disabled or reduced motion is preferred) */
-#living-pixel {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--lb-red);
-  pointer-events: auto;
-  cursor: pointer;
-  z-index: 5;
-  transform-origin: 50% 100%;
-  will-change: transform, width, height;
-  opacity: 0;
-  transition: opacity 160ms ease, background-color 150ms ease;
-}
-#living-pixel.is-visible { opacity: 1; }
-.pixel-spark {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 4px;
-  background: var(--lb-red);
-  pointer-events: none;
-  z-index: 4;
-  will-change: transform, opacity;
-}
-html.pixel-travels .lb-period { cursor: pointer; }
-html.pixel-travels .lb-period::before { opacity: 0; }
-.hop-word { display: inline-block; }
-
 /* Hero */
 .hero {
   position: relative;
