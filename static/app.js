@@ -60,95 +60,6 @@ if (header && menuButton && primaryNav) {
 }
 
 // ==========================================================================
-// HERO PIXEL PLANET (Exact square cells on dark-navy rectangle)
-// ==========================================================================
-const PLANET = {
-  pal: { A:'#8db7de', B:'#f5f4f0', C:'#9ac9a2', D:'#4d825d', E:'#4d78a3', F:'#1e3a2f', G:'#203352', H:'#ed7777' },
-  grid: [
-    '...................ABAAA.............',
-    '.................BBBBBAAAA...........',
-    '................BBBABAACCDD..........',
-    '..B............BBBBBABACCCDE.........',
-    '.BBB..........BBBBBABACCCDDFG........',
-    'BBBCF.........BBBBCBAACAEDDDGBBBHHHEE',
-    '.BCF.........CBCBABAAAAEEEEFFG..BBHHE',
-    '..F.........EBBBABAAAAAAEEGFFF..BHHE.',
-    '.........EHHBACCAAAAAEEEEGGGFFBHHE...',
-    '.......EHHB..CCCAAAAAAEEEFGBHHE......',
-    '......EHHBB..CAAAAAEEEBBHHEGFG.......',
-    '......EEHHHBBBBBBHHHEEEFFFFFF........',
-    '..............CDAEEEEGGFFFFFF........',
-    '...............DEEEEFGGEGGGE.........',
-    '................DGGGGGFGGGG..........',
-    '.................GGGGGGGGG...........',
-    '...................GGGGG.............'
-  ]
-};
-
-function drawPlanet() {
-  const cv = document.getElementById('planet-canvas');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  if (!ctx) return;
-  const box = cv.parentElement;
-  const bw = box ? Math.round(box.clientWidth) : 468;
-  const bh = box ? Math.round(box.clientHeight) : 320;
-  if (bw < 20 || bh < 20) return;
-
-  const dpr = Math.min(window.devicePixelRatio || 2, 2);
-  cv.width = Math.round(bw * dpr);
-  cv.height = Math.round(bh * dpr);
-
-  ctx.fillStyle = '#131a2e';
-  ctx.fillRect(0, 0, cv.width, cv.height);
-
-  const step = Math.max(8, Math.min(cv.width / 45, cv.height / 25));
-  const originX = (cv.width - 37 * step) / 2;
-  const originY = (cv.height - 17 * step) / 2;
-
-  ctx.strokeStyle = '#1e2842';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  const startC = Math.floor(-originX / step) - 1;
-  const endC = Math.ceil((cv.width - originX) / step) + 1;
-  for (let c = startC; c <= endC; c++) {
-    const px = Math.round(originX + c * step) + 0.5;
-    ctx.moveTo(px, 0); ctx.lineTo(px, cv.height);
-  }
-  const startR = Math.floor(-originY / step) - 1;
-  const endR = Math.ceil((cv.height - originY) / step) + 1;
-  for (let r = startR; r <= endR; r++) {
-    const py = Math.round(originY + r * step) + 0.5;
-    ctx.moveTo(0, py); ctx.lineTo(cv.width, py);
-  }
-  ctx.stroke();
-
-  for (let r = 0; r < 17; r++) {
-    const row = PLANET.grid[r];
-    for (let c = 0; c < 37; c++) {
-      const ch = row[c];
-      if (ch === '.') continue;
-      const x0 = Math.round(originX + c * step) + 1;
-      const y0 = Math.round(originY + r * step) + 1;
-      const x1 = Math.round(originX + (c + 1) * step);
-      const y1 = Math.round(originY + (r + 1) * step);
-      ctx.fillStyle = PLANET.pal[ch];
-      ctx.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
-    }
-  }
-}
-
-const planetBox = document.querySelector('.hero-planet');
-if (planetBox) {
-  drawPlanet();
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(drawPlanet).observe(planetBox);
-  } else {
-    window.addEventListener('resize', drawPlanet);
-  }
-}
-
-// ==========================================================================
 // BOUNCY RED SQUARE ENGINE (Calm Hop + Letter Play; respects reduced motion)
 // ==========================================================================
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -503,7 +414,7 @@ if (pixelEl && periodEls.length && !reducedMotion) {
       });
     });
   }
-  bindSectionDock('#hero, #hero .hero-copy p, #hero .hero-planet', 'hero');
+  bindSectionDock('#hero, #hero .hero-copy p', 'hero');
   bindSectionDock('.afse-lead-copy, .afse-articles, .afse-article-link, .afse-resources, .afse-resource-tile', 'newsletter');
   bindSectionDock('#experience > h2', 'experience');
   bindSectionDock('#work-er, #work-er .experience-item', 'work-er');
