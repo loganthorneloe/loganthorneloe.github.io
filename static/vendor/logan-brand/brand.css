@@ -175,7 +175,63 @@ button.lb-tile { width: 100%; text-align: left; cursor: pointer; }
 .lb-table caption { text-align: left; margin-bottom: var(--lb-space-3); }
 .lb-skip { position: fixed; top: -100px; left: 12px; z-index: 20; background: var(--lb-ink); color: var(--lb-canvas); padding: 12px 16px; }
 .lb-skip:focus { top: 12px; }
+.lb-divider {
+  display: block; height: 2px; border: 0; margin: var(--lb-space-12) 0;
+  background-image: repeating-linear-gradient(to right, var(--lb-border) 0 2px, transparent 2px 10px);
+  background-size: 100% 2px; background-repeat: no-repeat;
+}
+.lb-newsletter { margin-top: var(--lb-space-12); }
+.lb-newsletter::before {
+  content: ""; display: block; height: 2px; margin-bottom: var(--lb-space-8);
+  background-image: repeating-linear-gradient(to right, var(--lb-border) 0 2px, transparent 2px 10px);
+  background-size: 100% 2px; background-repeat: no-repeat;
+}
+.lb-newsletter-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: end; gap: var(--lb-space-5) var(--lb-space-8);
+}
+.lb-newsletter-copy { display: flex; flex-direction: column; gap: var(--lb-space-1); min-width: 0; }
+.lb-newsletter-head { display: flex; align-items: center; gap: var(--lb-space-3); }
+.lb-newsletter-head :where(h2, h3) { font-size: clamp(1.25rem, 2.2vw, 1.4375rem); letter-spacing: -.04em; line-height: 1.25; }
+.lb-newsletter-mark { display: inline-flex; flex: none; width: 24px; height: 24px; }
+.lb-newsletter-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lb-newsletter-mark :is(.lb-newsletter-mark-dark, .newsletter-mark-dark),
+[data-theme="dark"] .lb-newsletter-mark :is(.lb-newsletter-mark-light, .newsletter-mark-light) { display: none; }
+[data-theme="dark"] .lb-newsletter-mark :is(.lb-newsletter-mark-dark, .newsletter-mark-dark) { display: block; }
+.lb-newsletter-desc { font-size: 0.9375rem; line-height: 1.55; color: var(--lb-muted); }
+.lb-newsletter-form { display: flex; flex-direction: column; gap: var(--lb-space-2); width: 100%; min-width: 0; background: transparent; }
+.lb-newsletter-bar { display: flex; align-items: stretch; width: 100%; background: transparent; }
+.lb-newsletter-input {
+  flex: 1 1 auto; min-width: 0; height: 42px; min-height: 42px; padding: 0 var(--lb-space-4);
+  border: 1px solid var(--lb-border); border-right: 0; border-radius: var(--lb-radius);
+  background: var(--lb-canvas); color: var(--lb-ink); font-size: var(--lb-text-control);
+}
+.lb-newsletter-input::placeholder { color: var(--lb-muted); opacity: 1; }
+.lb-newsletter-input:focus { outline: 2px solid var(--lb-ink); outline-offset: -2px; background: var(--lb-surface); position: relative; z-index: 1; }
+.lb-newsletter-input[aria-invalid="true"] { border-color: var(--lb-red); }
+.lb-newsletter-submit {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 42px; min-height: 42px; padding: 0 var(--lb-space-5);
+  border: 1px solid var(--lb-red); border-radius: var(--lb-radius);
+  background: var(--lb-surface); color: var(--lb-ink);
+  font-size: var(--lb-text-control); font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--lb-duration), color var(--lb-duration), border-color var(--lb-duration);
+}
+.lb-newsletter-submit:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--lb-red) 8%, var(--lb-surface));
+  color: var(--lb-red);
+}
+.lb-newsletter-submit:focus-visible { outline-offset: -4px; }
+.lb-newsletter-feedback { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--lb-muted); }
+.lb-newsletter-feedback.is-error { color: var(--lb-red); }
+@media (max-width: 900px) {
+  .lb-newsletter-inner { grid-template-columns: minmax(0, 1fr); gap: var(--lb-space-4); }
+  .lb-newsletter-form { max-width: 400px; }
+}
 @media (max-width: 650px) {
+  .lb-newsletter { margin-top: var(--lb-space-8); }
+  .lb-newsletter::before { margin-bottom: var(--lb-space-6); }
+  .lb-newsletter-form { max-width: none; }
   .lb-header { min-height: 52px; margin-block-start: var(--lb-space-3); flex-wrap: wrap; }
   .lb-wordmark { font-size: 1.125rem; }
   .lb-header .lb-wordmark { padding-inline: 0; margin-inline-end: auto; }

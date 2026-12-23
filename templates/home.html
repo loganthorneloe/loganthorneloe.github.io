@@ -17,21 +17,23 @@
 
 <section class="newsletter-section" id="writing" aria-labelledby="newsletter-title">
 <div class="afse-bento">
-<div class="afse-lead">
-<div class="afse-lead-copy">
-<div class="afse-lead-head">
-<img class="afse-duck experience-logo-light" src="/static/newsletter-logo-light.svg?v={{ newsletter_light_version }}" alt="" width="24" height="24"><img class="afse-duck experience-logo-dark" src="/static/newsletter-logo-dark.svg?v={{ newsletter_dark_version }}" alt="" width="24" height="24">
+<div class="afse-lead lb-newsletter-inner">
+<div class="lb-newsletter-copy">
+<div class="lb-newsletter-head">
+<span class="lb-newsletter-mark" aria-hidden="true"><img class="lb-newsletter-mark-light" src="/static/newsletter-logo-light.svg?v={{ newsletter_light_version }}" alt="" width="24" height="24"><img class="lb-newsletter-mark-dark" src="/static/newsletter-logo-dark.svg?v={{ newsletter_dark_version }}" alt="" width="24" height="24"></span>
 <h2 id="newsletter-title">AI for Software Engineers</h2>
 </div>
-<p class="newsletter-desc">I explain what engineers should understand about AI.</p>
+<p class="lb-newsletter-desc">I explain what engineers should understand about AI.</p>
 </div>
-<form id="primary-sub-form" class="newsletter-form" action="https://www.aiforswes.com/api/v1/free?nojs=true" method="post">
+<form id="primary-sub-form" class="lb-newsletter-form" action="https://www.aiforswes.com/api/v1/free?nojs=true" method="post">
 <input type="hidden" name="source" value="embed">
 <input type="hidden" name="current_url" value="https://thorneloe.ai/">
 <input type="hidden" name="first_url" value="https://thorneloe.ai/">
 <label class="lb-sr-only" for="primary-email">Email address</label>
-<input id="primary-email" class="nl-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email address" required>
-<button class="nl-submit" type="submit">Subscribe</button>
+<div class="lb-newsletter-bar">
+<input id="primary-email" class="lb-newsletter-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email address" required>
+<button class="lb-newsletter-submit" type="submit">Subscribe</button>
+</div>
 </form>
 </div>
 <div class="afse-articles">

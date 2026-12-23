@@ -123,10 +123,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: transparent;
 }
 .afse-lead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  align-items: end;
-  gap: var(--lb-space-5) var(--lb-space-8);
   padding: 0 0 var(--lb-space-6);
   border-bottom: 0;
   background: transparent;
@@ -136,74 +132,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border-bottom: 0;
   background: var(--lb-surface);
 }
-.afse-lead-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lb-space-1);
-}
-.afse-lead-head {
-  display: flex;
-  align-items: center;
-  gap: var(--lb-space-3);
-}
-.afse-duck {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  flex: none;
-  display: block;
-}
-.afse-lead-head h2 {
-  font-size: clamp(1.25rem, 2.2vw, 1.4375rem);
-  letter-spacing: -.04em;
-  line-height: 1.25;
-}
-.newsletter-desc {
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.newsletter-form {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  background: transparent;
-}
-.nl-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 42px;
-  padding: 0 var(--lb-space-4);
-  border: 1px solid var(--lb-border);
-  border-right: 0;
-  border-radius: 0;
-  background: var(--lb-canvas);
-  color: var(--lb-ink);
-  font-size: var(--lb-text-control);
-}
-.nl-input::placeholder { color: var(--lb-muted); opacity: 1; }
-.nl-input:focus { outline: 2px solid var(--lb-ink); outline-offset: -2px; background: var(--lb-surface); }
-.nl-submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 42px;
-  padding: 0 var(--lb-space-5);
-  border: 1px solid var(--lb-red);
-  border-radius: 0;
-  background: var(--lb-surface);
-  color: var(--lb-ink);
-  font-size: var(--lb-text-control);
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--lb-duration), color var(--lb-duration), border-color var(--lb-duration);
-}
-.nl-submit:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--lb-red) 8%, var(--lb-surface));
-  color: var(--lb-red);
-}
-.nl-submit:focus-visible { outline-offset: -4px; }
 
 /* Connected 3-across recent writing cards */
 .afse-articles-grid {
@@ -493,8 +421,6 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .afse-lead { grid-template-columns: minmax(0, 1fr); gap: var(--lb-space-4); }
-  .afse-lead .newsletter-form { max-width: 400px; }
   .experience-row-link { grid-template-columns: 190px minmax(0, 1fr); }
 }
 
@@ -507,11 +433,10 @@ footer {
   .hero-copy { max-width: none; }
   .hero-copy h1 { font-size: clamp(1.95rem, 8.5vw, 2.35rem); margin-bottom: var(--lb-space-5); }
   .lead, .hero-secondary { font-size: 1rem; }
-  .afse-lead { padding: 0 0 var(--lb-space-5); gap: var(--lb-space-4); }
+  .afse-lead { padding: 0 0 var(--lb-space-5); }
   .newsletter-section::before,
   .experience-section::before,
   .other-projects-section::before { margin-bottom: var(--lb-space-8); }
-  .afse-lead .newsletter-form { max-width: none; }
   .afse-articles-grid { grid-template-columns: minmax(0, 1fr); }
   .afse-articles-grid li { border-left: 0 !important; }
   .afse-articles-grid li + li { border-top: 1px solid var(--lb-border); }

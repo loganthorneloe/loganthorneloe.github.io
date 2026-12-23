@@ -14,10 +14,10 @@
 <meta name="twitter:description" content="I build AI systems, write AI for Software Engineers, and build other projects on the side.">
 <meta name="theme-color" content="#f5f4f0">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/vendor/logan-brand/tokens.css?v=64caebd589ce">
+<link rel="stylesheet" href="/static/vendor/logan-brand/tokens.css?v=4c9cb933fe42">
 <link rel="stylesheet" href="/static/vendor/logan-brand/fonts.css?v=884d39bd2204">
-<link rel="stylesheet" href="/static/vendor/logan-brand/brand.css?v=b30b86493090">
-<link rel="stylesheet" href="/static/styles.css?v=48466d5fffff">
+<link rel="stylesheet" href="/static/vendor/logan-brand/brand.css?v=044a422109bb">
+<link rel="stylesheet" href="/static/styles.css?v=18932bc6b657">
 <script>try{var t=localStorage.getItem('logan-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <script src="/static/app.js?v=584352f1d2a5" defer></script>
 </head>
@@ -50,21 +50,23 @@
 
 <section class="newsletter-section" id="writing" aria-labelledby="newsletter-title">
 <div class="afse-bento">
-<div class="afse-lead">
-<div class="afse-lead-copy">
-<div class="afse-lead-head">
-<img class="afse-duck experience-logo-light" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="24" height="24"><img class="afse-duck experience-logo-dark" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="24" height="24">
+<div class="afse-lead lb-newsletter-inner">
+<div class="lb-newsletter-copy">
+<div class="lb-newsletter-head">
+<span class="lb-newsletter-mark" aria-hidden="true"><img class="lb-newsletter-mark-light" src="/static/newsletter-logo-light.svg?v=0f0a73f5c374" alt="" width="24" height="24"><img class="lb-newsletter-mark-dark" src="/static/newsletter-logo-dark.svg?v=fdb5b647e238" alt="" width="24" height="24"></span>
 <h2 id="newsletter-title">AI for Software Engineers</h2>
 </div>
-<p class="newsletter-desc">I explain what engineers should understand about AI.</p>
+<p class="lb-newsletter-desc">I explain what engineers should understand about AI.</p>
 </div>
-<form id="primary-sub-form" class="newsletter-form" action="https://www.aiforswes.com/api/v1/free?nojs=true" method="post">
+<form id="primary-sub-form" class="lb-newsletter-form" action="https://www.aiforswes.com/api/v1/free?nojs=true" method="post">
 <input type="hidden" name="source" value="embed">
 <input type="hidden" name="current_url" value="https://thorneloe.ai/">
 <input type="hidden" name="first_url" value="https://thorneloe.ai/">
 <label class="lb-sr-only" for="primary-email">Email address</label>
-<input id="primary-email" class="nl-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email address" required>
-<button class="nl-submit" type="submit">Subscribe</button>
+<div class="lb-newsletter-bar">
+<input id="primary-email" class="lb-newsletter-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email address" required>
+<button class="lb-newsletter-submit" type="submit">Subscribe</button>
+</div>
 </form>
 </div>
 <div class="afse-articles">
