@@ -375,7 +375,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 [data-theme=dark] .experience-logo-light { display: none; }
 [data-theme=dark] .experience-logo-dark { display: block; }
 
-/* Work section (open on canvas, two prominent subgroups) */
+/* Work and Community sections (open on canvas) */
 .experience-section {
   margin-top: var(--lb-section-gap);
   padding-top: 0;
@@ -383,20 +383,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .experience-section > h2 { margin-bottom: var(--lb-space-6); }
 .experience-box { border: 0; background: transparent; }
-.experience-box--prose {
-  padding: 0;
-  display: grid;
-  gap: var(--lb-space-8);
-}
-.experience-group-title {
-  margin: 0 0 var(--lb-space-4);
-  font-family: var(--lb-font-heading);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -.025em;
-  color: var(--ink);
-}
+.experience-box--prose { padding: 0; }
 .experience-dir-items {
   list-style: none;
   margin: 0;
