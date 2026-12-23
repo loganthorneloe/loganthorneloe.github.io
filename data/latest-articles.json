@@ -1,5 +1,14 @@
 [
   {
+    "title": "2026 Has Changed Software Engineering Forever",
+    "link": "https://www.aiforswes.com/p/2026-has-changed-software-engineering",
+    "date": "2026-12-23",
+    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/925a3165-b995-4792-af33-adb684da972b_1280x720.gif",
+    "excerpt": "And what you should pay attention to going into 2027",
+    "local_image": "/static/article-covers/2026-has-changed-software-engineering.gif",
+    "static_image": "/static/article-covers/2026-has-changed-software-engineering-static.gif"
+  },
+  {
     "title": "Clarifying Software Factories",
     "link": "https://www.aiforswes.com/p/clarifying-software-factories",
     "date": "2026-12-08",
@@ -16,14 +25,5 @@
     "excerpt": "Why intent debt is the most important operational concept to understand in software engineering",
     "local_image": "/static/article-covers/intent-debt-and-the-future-of-work.gif",
     "static_image": "/static/article-covers/intent-debt-and-the-future-of-work-static.gif"
-  },
-  {
-    "title": "A New Benefit for AI for Software Engineers Subscribers",
-    "link": "https://www.aiforswes.com/p/a-new-benefit-for-ai-for-software",
-    "date": "2026-11-28",
-    "image_url": "https://substack-post-media.s3.amazonaws.com/public/images/be3f513d-7903-4756-8f9e-5ed7e35e59cc_1280x720.gif",
-    "excerpt": "Introducing the AI Dev Pass, a way to share perks from sponsors with you",
-    "local_image": "/static/article-covers/a-new-benefit-for-ai-for-software.gif",
-    "static_image": "/static/article-covers/a-new-benefit-for-ai-for-software-static.gif"
   }
 ]
