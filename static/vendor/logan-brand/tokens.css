@@ -1,4 +1,4 @@
-/* Logan Brand 1.8.0. Generated from logan-style/assets/graphics-tokens.json. */
+/* Logan Brand 1.10.0. Generated from logan-style/assets/graphics-tokens.json. */
 
 :root {
   --lb-canvas: #f5f4f0;
@@ -15,14 +15,14 @@
   --lb-hover: #eceae3;
   --lb-input-border: #838a92;
   --lb-category-1: #347fd1;
-  --lb-category-2: #efa12d;
+  --lb-category-2: #d17210;
   --lb-category-3: #8a52c6;
-  --lb-category-4: #26afae;
+  --lb-category-4: #149796;
   --lb-category-5: #d564a8;
-  --lb-category-6: #74ae38;
+  --lb-category-6: #5c9926;
   --lb-category-7: #5154ae;
-  --lb-category-8: #e4c43c;
-  --lb-category-9: #40b6dd;
+  --lb-category-8: #a9880b;
+  --lb-category-9: #1b95c4;
   --lb-category-10: #21856b;
 }
 
