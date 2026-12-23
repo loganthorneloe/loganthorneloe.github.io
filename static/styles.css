@@ -397,11 +397,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -.025em;
   color: var(--ink);
 }
-.experience-group-title .lb-period {
-  width: 0.32em;
-  height: 0.32em;
-  margin-left: 0.14em;
-}
 .experience-dir-items {
   list-style: none;
   margin: 0;
@@ -478,13 +473,6 @@ strong.experience-name { color: var(--ink); }
   color: var(--muted);
 }
 
-/* Now page */
-.about-page { margin-inline: auto; padding-top: var(--lb-space-12); }
-.about-page .page-title { font-size: 2.375rem; margin-bottom: var(--lb-space-6); }
-.about-page .about-section { margin-top: var(--lb-space-16); }
-.about-subsection + .about-subsection { margin-top: var(--lb-space-12); }
-.about-subsection-title { margin-bottom: var(--lb-space-5); }
-
 /* Footer (clean dotless Logan Thorneloe, zero top divider line) */
 footer {
   margin-top: var(--lb-section-gap);
@@ -550,9 +538,6 @@ footer {
     padding: var(--lb-space-4) var(--lb-space-5);
   }
   .experience-row-desc { padding-left: 32px; font-size: 0.875rem; }
-  .about-page { padding-top: var(--lb-space-8); }
-  .about-page .page-title { font-size: 2rem; }
-  .about-page .about-section { margin-top: var(--lb-space-12); }
   footer {
     display: flex;
     flex-direction: column;

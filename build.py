@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the personal homepage and Now page using only Python's standard library."""
+"""Build the personal homepage using only Python's standard library."""
 
 import argparse
 from brand import build_brand
@@ -294,15 +294,11 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
     pages = [
         ("home.html", "index.html", "Logan Thorneloe — Work, writing & projects", "/",
          "I build AI systems, write AI for Software Engineers, and build other projects on the side."),
-        ("now.html", "now/index.html", "Now — Logan Thorneloe", "/now/",
-         "What Logan Thorneloe is working on, his experience, and what he believes."),
     ]
     for template, destination, title, route, description in pages:
         content = (root / "templates" / template).read_text().replace("{{ articles }}", render_articles(posts, root=root))
         values = {"title": html.escape(title), "description": html.escape(description, quote=True),
                   "canonical": SITE_URL + route,
-                  "nav_home_link": '<a class="lb-nav-link" data-nav-dot href="/">Home</a>' if route == "/now/" else "",
-                  "nav_now_current": ' aria-current="page"' if route == "/now/" else "",
                   **versions}
         page = base.replace("{{ content }}", content)
         for key, value in values.items():
@@ -314,7 +310,7 @@ def build(root=ROOT, offline=False, prebuilt_brand=False):
     # Preserve old inbound links without retaining the superseded frontends.
     for old, target, label in [("projects.html", "/#projects", "projects"),
                                ("articles.html", "/#writing", "writing"),
-                               ("about/index.html", "/now/", "Now")]:
+                               ("about/index.html", "/", "home")]:
         destination = root / old
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(

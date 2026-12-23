@@ -4,11 +4,11 @@ Personal website for https://thorneloe.ai.
 
 The homepage contains grouped work experience (`Engineering`, `Research`, `Community`), a four-wide `AI Resources` row, the nine latest AI for Software Engineers articles in a three-column grid, and a `Projects` list below Writing. AI Skill Tracker lives at `skills.aiforswes.com` (`/jobs/` on `thorneloe.ai` redirects there) and Stockboy lives at `/stockboy/`. `/roadmap` redirects to `learn.aiforswes.com`; the newsletter remains at `aiforswes.com`. Each of the nine latest articles displays its cover thumbnail.
 
-`/now/` contains current work, experience, and principles. The shared navigation links directly to the Now page, and `/about/` redirects there. The legacy `projects.html` and `articles.html` URLs redirect to their homepage sections. `CNAME` sets the canonical personal domain to `thorneloe.ai`. Cloudflare permanently redirects `loganthorneloe.com` to its matching new URLs. The former tools domain is retired; the `logan-tools/` directory is an inactive archive.
+`/about/`, `projects.html`, and `articles.html` redirect to the homepage or their corresponding homepage sections. `CNAME` sets the canonical personal domain to `thorneloe.ai`. Cloudflare permanently redirects `loganthorneloe.com` to its matching new URLs. The former tools domain is retired; the `logan-tools/` directory is an inactive archive.
 
 ## Edit and preview
 
-Edit `templates/home.html`, `templates/now.html`, and the shared `templates/base.html`. Styling, scripts, fonts, and images live in `static/`. HTML pages are generated; edit templates rather than generated files.
+Edit `templates/home.html` and the shared `templates/base.html`. Styling, scripts, fonts, and images live in `static/`. HTML pages are generated; edit templates rather than generated files.
 
 ```sh
 python3 build.py --offline
@@ -44,7 +44,7 @@ python3 -m unittest discover -s tests
 node --check static/app.js
 ```
 
-After updates, check Home and Now in both themes at desktop and mobile sizes,
+After updates, check the homepage in both themes at desktop and mobile sizes,
 including the menu, keyboard focus, artwork, and linked tiles.
 
 The public CV remains in [CV.md](CV.md).

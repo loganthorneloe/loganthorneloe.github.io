@@ -5,7 +5,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = ("index.html", "projects.html", "articles.html", "CNAME", "CV.md", "robots.txt", "sitemap.xml")
-PUBLIC_DIRECTORIES = ("now", "about", "static")
+PUBLIC_DIRECTORIES = ("about", "static")
 
 
 def package_site(destination, root=ROOT):
